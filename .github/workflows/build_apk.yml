@@ -1,4 +1,4 @@
-name: Build EnglishTutor v6.1 APK
+name: Build EnglishTutor v6.2 APK
 
 on:
   push:
@@ -21,8 +21,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK Licenses
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -30,10 +33,10 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: EnglishTutor-v6.1-APK
+          name: EnglishTutor-v6.2-APK
           path: app/build/outputs/apk/debug/app-debug.apk
