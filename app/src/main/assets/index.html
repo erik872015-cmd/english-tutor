@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src https://generativelanguage.googleapis.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>English AI Tutor: 0 dan IELTS gacha (v6.1)</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --pill-bg: #e2e8f0;
+      --daily-bg: linear-gradient(to right, #eff6ff, #f0fdfa);
+      --daily-border: #bfdbfe;
+    }
+    body.dark {
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --accent: #14b8a6;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-sub: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --pill-bg: #334155;
+      --daily-bg: linear-gradient(to right, #1e293b, #134e4a);
+      --daily-border: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; transition: background 0.2s, color 0.2s; }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: #fff;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      z-index: 10;
+    }
+    header h1 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    header p { font-size: 11px; color: #bfdbfe; margin-top: 1px; }
+    .header-actions { display: flex; gap: 5px; align-items: center; }
+    .api-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .progress-wrap {
+      background: #172554;
+      padding: 5px 12px 7px;
+      color: #dbeafe;
+      font-size: 11px;
+    }
+    .progress-track {
+      height: 5px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 999px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #2dd4bf;
+      transition: width 0.3s ease;
+    }
+
+    .level-bar {
+      background: var(--card);
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .level-bar::-webkit-scrollbar { display: none; }
+    .lvl-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lvl-chip.completed { border-color: var(--success); color: var(--success); }
+    .lvl-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 11px;
+      padding-bottom: 88px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .card h2 { font-size: 15px; color: var(--primary-dark); margin-bottom: 6px; }
+    .card h3 { font-size: 14px; color: var(--accent); margin: 8px 0 4px; }
+    .card p, .card li { font-size: 13.5px; line-height: 1.55; color: var(--text); }
+    .card ul { padding-left: 18px; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-accent { background: var(--accent); }
+    .btn-success { background: var(--success); }
+    .btn-danger { background: var(--danger); }
+    .btn-warning { background: var(--warning); }
+    .btn-outline { background: var(--card); color: var(--primary-dark); border: 1px solid var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    input[type="text"], input[type="password"], input[type="time"], textarea {
+      background: var(--card-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    /* Daily Goal Banner */
+    .daily-bar {
+      background: var(--daily-bg);
+      border: 1px solid var(--daily-border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .daily-tasks {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+      font-size: 11px;
+    }
+    .task-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .task-pill.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    /* Sub-mode Switch */
+    .mode-switch {
+      display: flex;
+      background: var(--pill-bg);
+      padding: 3px;
+      border-radius: 10px;
+      margin-top: 8px;
+      gap: 3px;
+    }
+    .mode-tab {
+      flex: 1;
+      text-align: center;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+    .mode-tab.active {
+      background: var(--card);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+
+    /* Flashcards UI */
+    .flashcard-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 16px;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      position: relative;
+      user-select: none;
+    }
+    .flashcard-box.flipped {
+      border-color: var(--accent);
+    }
+    .fc-hint {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--pill-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .fc-count {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .fc-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fc-controls .btn { flex: 1; justify-content: center; }
+
+    /* Matching Game & Scramble */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-item {
+      padding: 10px 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .match-item.selected { border-color: var(--primary); background: rgba(59, 130, 246, 0.15); }
+    .match-item.matched { border-color: var(--success); background: #dcfce7; color: #14532d; opacity: 0.75; pointer-events: none; }
+    .match-item.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+
+    .word-bank, .answer-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--border);
+      background: var(--card-sub);
+      margin-top: 8px;
+    }
+    .word-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.placed { background: var(--accent); }
+
+    /* Roleplay Bar */
+    .roleplay-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .roleplay-bar::-webkit-scrollbar { display: none; }
+    .rp-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .rp-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Chat */
+    .chat-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .msg {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.ai {
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+    .msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .chat-input-bar {
+      position: fixed;
+      bottom: 58px;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 7px 9px;
+      display: none;
+      gap: 6px;
+      align-items: center;
+      z-index: 15;
+    }
+    .chat-input-bar.active { display: flex; }
+    .chat-input-bar input {
+      flex: 1;
+      border-radius: 20px;
+    }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-sub);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 20;
+    }
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 0;
+      font-weight: 600;
+    }
+    .nav-item span { display: block; font-size: 17px; margin-bottom: 2px; }
+    .nav-item.active { color: var(--primary-dark); }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+    .modal input, .modal textarea {
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    /* v6.0 Enhancements: Tap-to-Translate, Vision Dropzone, Idioms */
+    .tap-word {
+      display: inline-block;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tap-word:hover, .tap-word.active-word {
+      background: rgba(13, 148, 136, 0.22);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .tap-popup {
+      background: var(--card-sub);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .vision-dropzone {
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: var(--card-sub);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    .vision-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 8px auto;
+      display: block;
+    }
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>English AI Tutor <span style="font-size:10px; background:#0d9488; padding:2px 6px; border-radius:6px;">v6.1</span></h1>
+    <p id="headerLevelText">Bosqich: 0-bosqich (Alifbo va Asoslar)</p>
+  </div>
+  <div class="header-actions">
+    <button class="api-btn" id="btnAccentToggle" onclick="toggleAccent()" title="Talaffuz aksenti (US / UK)">🇺🇸 US</button>
+    <button class="api-btn" id="btnDarkToggle" onclick="toggleDarkMode()" title="Tungi rejim">🌓</button>
+    <button class="api-btn" onclick="openMistakesModal()" title="Xatolar daftari">📓 <span id="mistakeBadgeCount">0</span></button>
+    <button class="api-btn" onclick="openReminderModal()" title="Eslatma va Zaxira">⚙️</button>
+    <button class="api-btn" id="modeBadgeBtn" onclick="openApiModal()">🔑 API</button>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div style="display:flex; justify-content:space-between;">
+    <span id="progressLabel">O'zlashtirish: 0 / 6 bosqich (0%)</span>
+    <span id="streakLabel">🔥 0 kun streak</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="level-bar" id="levelBar">
+  <div class="lvl-chip active" onclick="selectLevel(0)">0: Noldan</div>
+  <div class="lvl-chip" onclick="selectLevel(1)">1: A1 Boshlang'ich</div>
+  <div class="lvl-chip" onclick="selectLevel(2)">2: A2 Kundalik</div>
+  <div class="lvl-chip" onclick="selectLevel(3)">3: B1 O'rta</div>
+  <div class="lvl-chip" onclick="selectLevel(4)">4: B2 Yuqori</div>
+  <div class="lvl-chip" onclick="selectLevel(5)">5: IELTS 7.5+</div>
+</div>
+
+<main id="mainScroll">
+  <!-- Daily Goal Banner -->
+  <div class="daily-bar" id="dailyGoalBanner">
+    <div style="flex:1;">
+      <div style="font-size:12px; font-weight:700; color:var(--primary-dark);">
+        🎯 Bugungi Kunlik Reja <span id="reminderTimeTag" style="font-weight:500; color:var(--accent);"></span>
+      </div>
+      <div class="daily-tasks">
+        <span class="task-pill" id="taskQuiz">⬜ 1 ta test</span>
+        <span class="task-pill" id="taskVocab">⬜ 3 ta so'z</span>
+        <span class="task-pill" id="taskListen">⬜ 1 ta tinglash</span>
+        <span class="task-pill" id="taskChat">⬜ 1 ta suhbat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: LESSONS + QUIZ + SENTENCE SCRAMBLE -->
+  <section id="sec-lessons" class="section active">
+    <div id="lessonContainer"></div>
+  </section>
+
+  <!-- TAB 2: LISTENING, READING & PRONUNCIATION -->
+  <section id="sec-listen" class="section">
+    <div class="card">
+      <h2>🎧 Tinglash, O'qish va Talaffuz Nazorati</h2>
+      <p style="font-size:12.5px; color:var(--muted);">Dictation, IELTS Listening, <b>Tap-to-Translate Reading</b> va talaffuzni tekshiring:</p>
+      <div class="mode-switch" style="flex-wrap:wrap;">
+        <div class="mode-tab active" id="tabListenDict" onclick="switchListenMode('dictation')">✍️ Dictation</div>
+        <div class="mode-tab" id="tabListenIelts" onclick="switchListenMode('ielts_listen')">📋 Listening</div>
+        <div class="mode-tab" id="tabListenRead" onclick="switchListenMode('reading')">📖 IELTS Reading</div>
+        <div class="mode-tab" id="tabListenPron" onclick="switchListenMode('pronunciation')">🎙️ Talaffuz</div>
+      </div>
+    </div>
+    <div id="listenContentArea"></div>
+  </section>
+
+  <!-- TAB 3: AI CHAT + ROLEPLAY SCENARIOS -->
+  <section id="sec-chat" class="section" style="padding-bottom: 66px;">
+    <div class="roleplay-bar" id="roleplayBar">
+      <div class="rp-chip active" onclick="selectRoleplay('tutor', this)">🎓 Erkin O'qituvchi</div>
+      <div class="rp-chip" onclick="selectRoleplay('airport', this)">✈️ Aeroportda</div>
+      <div class="rp-chip" onclick="selectRoleplay('interview', this)">💼 Ish suhbati</div>
+      <div class="rp-chip" onclick="selectRoleplay('doctor', this)">🏥 Shifokor qabulida</div>
+      <div class="rp-chip" onclick="selectRoleplay('ielts_examiner', this)">🎤 IELTS Imtihonchi</div>
+    </div>
+    <div class="card" style="padding:9px 11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <p id="roleplayDescText" style="font-size:12px; color:var(--muted);">
+        🛡️ <b>Erkin O'qituvchi:</b> xatolarni tuzatadi, xatolar daftariga yozadi va lug'at beradi.
+      </p>
+      <button class="btn btn-outline btn-sm" onclick="clearChatHistory()">🗑️</button>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+  </section>
+
+  <!-- TAB 4: VOCABULARY + ANKI SRS + MATCHING + IDIOMS & PHRASAL VERBS -->
+  <section id="sec-vocab" class="section">
+    <div class="card">
+      <h2>📚 Lug'at, Anki, O'yin va IELTS Idioms</h2>
+      <div style="display:flex; gap:6px; margin-top:6px;">
+        <input type="text" id="vocabTopicInput" placeholder="Mavzu (masalan: Travel, IT, IELTS)..." style="flex:1;">
+        <button class="btn btn-accent btn-sm" id="btnGenVocab" onclick="generateAiVocab()">✨ Tuzish</button>
+      </div>
+      <div class="mode-switch" style="flex-wrap:wrap;">
+        <div class="mode-tab active" id="tabVocabList" onclick="switchVocabView('list')">📋 Ro'yxat</div>
+        <div class="mode-tab" id="tabVocabCards" onclick="switchVocabView('cards')">🃏 Anki</div>
+        <div class="mode-tab" id="tabVocabMatch" onclick="switchVocabView('match')">🎮 Juftini top</div>
+        <div class="mode-tab" id="tabVocabIdioms" onclick="switchVocabView('idioms')">🔥 Idioms (7.5+)</div>
+      </div>
+    </div>
+    <div id="vocabList"></div>
+    <div id="flashcardArea" style="display:none;"></div>
+    <div id="matchGameArea" style="display:none;"></div>
+    <div id="idiomsArea" style="display:none;"></div>
+  </section>
+
+  <!-- TAB 5: IELTS SIMULATOR & AI VISION -->
+  <section id="sec-ielts" class="section">
+    <div class="card" style="padding:10px 12px;">
+      <div class="mode-switch" style="margin-top:0;">
+        <div class="mode-tab active" id="tabIeltsEssay" onclick="switchIeltsSubMode('essay')">✍️ Speaking & Writing</div>
+        <div class="mode-tab" id="tabIeltsVision" onclick="switchIeltsSubMode('vision')">📷 Rasm Tahlili (AI Vision)</div>
+      </div>
+    </div>
+
+    <div id="ieltsEssayArea">
+      <div class="card">
+        <span class="badge">IELTS BAND 6.5 – 8.5 TAYYORGARLIK</span>
+        <h2>🎓 IELTS Speaking & Writing Tekshiruvchi</h2>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">
+          Savolni tanlang va javobingizni kiriting — tizim so'zlar sonini hisoblaydi va <b>Band Score (0–9)</b> qo'yib, xatolarni tuzatadi.
+        </p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="btn btn-outline btn-sm" onclick="setIeltsPrompt('Speaking Part 1: Describe your hometown and what makes it special.')">🎤 Part 1</button>
+          <button class="btn btn-outline btn-sm" onclick="setIeltsPrompt('Speaking Part 2: Describe a skill you learned that took a lot of effort.')">🎤 Part 2</button>
+          <button class="btn btn-outline btn-sm" onclick="setIeltsPrompt('Writing Task 1 (150+ words): The chart shows the percentage of households with internet access from 2010 to 2025. Summarize the main trends.')">📊 Task 1</button>
+          <button class="btn btn-outline btn-sm" onclick="setIeltsPrompt('Writing Task 2 (250+ words): Some people think technology makes people less social. To what extent do you agree or disagree?')">✍️ Task 2</button>
+        </div>
+        <div id="ieltsQuestionBox" class="card" style="background:var(--card-sub); font-weight:600; font-size:13px;">
+          Savol: Speaking Part 1: Describe your hometown and what makes it special.
+        </div>
+        <textarea id="ieltsAnswerInput" rows="5" style="width:100%;" oninput="updateWordCount()" placeholder="Ingliz tilidagi javobingiz yoki esseni shu yerga yozing..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:6px 0 8px; font-size:12px; color:var(--muted);">
+          <span id="wordCountLabel">So'zlar soni: 0 ta</span>
+          <span>Task 1: 150+ | Task 2: 250+ so'z</span>
+        </div>
+        <button class="btn" id="btnEvalIelts" style="width:100%; justify-content:center;" onclick="evaluateIelts()">📊 AI Baholash (Band Score olish)</button>
+      </div>
+      <div id="ieltsResultBox"></div>
+    </div>
+
+    <div id="ieltsVisionArea" style="display:none;">
+      <div class="card">
+        <span class="badge">AI VISION • RASM ORQALI O'RGANISH</span>
+        <h2>📷 Kitob, Test yoki Inshoni Rasmga Olib Tekshirish</h2>
+        <p style="font-size:12.5px; color:var(--muted); margin:4px 0 8px;">
+          Kitob sahifasi, grammatika testi yoki qo'lda yozilgan esseni rasmga oling yoki galereyadan tanlang:
+        </p>
+        <label class="vision-dropzone" style="display:block;">
+          <div style="font-size:26px;">📸</div>
+          <div style="font-weight:700; color:var(--primary-dark); margin-top:4px;">Rasm tanlash yoki kamera orqali olish</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">JPG, PNG, WEBP qo'llab-quvvatlanadi</div>
+          <input type="file" id="visionFileInput" accept="image/*" style="display:none;" onchange="handleVisionImageSelect(event)" />
+        </label>
+        <div id="visionPreviewWrap" style="display:none; text-align:center;">
+          <img id="visionPreviewImg" class="vision-preview" alt="Tanlangan rasm" />
+          <div id="visionImgMeta" style="font-size:11px; color:var(--muted); margin-bottom:6px;"></div>
+        </div>
+        <label style="display:block; font-size:12px; font-weight:700; margin-top:6px;">🎯 Tahlil turini tanlang:</label>
+        <select id="visionTaskSelect" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); margin:6px 0;">
+          <option value="translate">📖 Matnni o'qish va o'zbekchaga tarjima qilish + lug'at</option>
+          <option value="solve">✅ Test / Mashq savolini yechish va qoidani tushuntirish</option>
+          <option value="grade_essay">✍️ Qo'lda yozilgan esseni IELTS Band Score bo'yicha tekshirish</option>
+        </select>
+        <input type="text" id="visionExtraNote" placeholder="Qo'shimcha savol (ixtiyoriy, masalan: 3-savolni tushuntiring)..." style="width:100%; margin-bottom:8px;" />
+        <button class="btn btn-accent" id="btnRunVision" style="width:100%; justify-content:center;" onclick="analyzeVisionImage()">🔍 AI Vision Tahlil Qilish</button>
+      </div>
+      <div id="visionResultBox"></div>
+    </div>
+  </section>
+</main>
+
+<div class="chat-input-bar" id="chatInputBar">
+  <button class="btn btn-outline btn-sm" id="btnMic" onclick="startChatVoiceInput()" title="Ovoz bilan gapirish">🎤</button>
+  <input type="text" id="chatInput" placeholder="Inglizcha yoki o'zbekcha yozing..." onkeypress="if(event.key==='Enter') sendChat()" />
+  <button class="btn btn-accent btn-sm" id="btnSendChat" onclick="sendChat()">Yuborish</button>
+</div>
+
+<nav>
+  <div class="nav-item active" onclick="switchTab('lessons', this)"><span>📘</span>Darslar</div>
+  <div class="nav-item" onclick="switchTab('listen', this)"><span>🎧</span>Tinglash</div>
+  <div class="nav-item" onclick="switchTab('chat', this)"><span>🤖</span>Suhbat</div>
+  <div class="nav-item" onclick="switchTab('vocab', this)"><span>🃏</span>Lug'at</div>
+  <div class="nav-item" onclick="switchTab('ielts', this)"><span>🎓</span>IELTS</div>
+</nav>
+
+<!-- API KEY MODAL -->
+<div class="modal-bg" id="apiModal">
+  <div class="modal">
+    <h2 style="font-size:16px; color:var(--primary-dark);">🔑 Google Gemini API Kaliti</h2>
+    <p style="font-size:13px; color:var(--muted); margin-top:6px;">
+      To'liq sun'iy intellekt rejimi uchun <b>aistudio.google.com</b> saytidan olingan bepul kalitni kiriting. Kalit faqat o'z telefoningiz xotirasida saqlanadi:
+    </p>
+    <input type="password" id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+    <div style="display:flex; gap:6px; justify-content:space-between; flex-wrap:wrap; margin-top:8px;">
+      <button class="btn btn-danger btn-sm" onclick="deleteApiKey()">🗑️ O'chirish</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="closeApiModal()">Bekor qilish</button>
+        <button class="btn btn-sm" onclick="saveApiKey()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS, REMINDER & BACKUP MODAL -->
+<div class="modal-bg" id="reminderModal">
+  <div class="modal">
+    <h2 style="font-size:16px; color:var(--primary-dark);">⚙️ Eslatma va Zaxira Nusxa (Backup)</h2>
+    <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">
+      Har kuni ingliz tilini muntazam o'rganish uchun eslatma vaqtini belgilang yoki natijalaringizni zaxira faylga saqlang:
+    </p>
+    <label style="display:block; font-size:12px; font-weight:700; margin-top:10px;">⏰ Kundalik mashq vaqti:</label>
+    <input type="time" id="reminderTimeInput" value="20:00" />
+    <div style="display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+      <button class="btn btn-accent" style="justify-content:center;" onclick="saveReminderSetting()">✅ Vaqtni saqlash</button>
+      <button class="btn btn-outline" style="justify-content:center;" onclick="downloadCalendarReminder()">📅 Telefon taqvimiga (Har kunlik) qo'shish</button>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+    <h3 style="font-size:14px; color:var(--primary-dark); margin-bottom:6px;">💾 O'quv natijalarini saqlash / tiklash</h3>
+    <div style="display:flex; flex-direction:column; gap:7px;">
+      <button class="btn btn-outline" style="justify-content:center;" onclick="exportBackupJson()">📤 Zaxira nusxani yuklab olish (.json)</button>
+      <label class="btn btn-outline" style="justify-content:center; cursor:pointer;">
+        📥 Zaxira fayldan tiklash (.json)
+        <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
+      </label>
+      <button class="btn btn-sm" style="background:var(--pill-bg); color:var(--text); justify-content:center; margin-top:4px;" onclick="closeReminderModal()">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- MISTAKES NOTEBOOK MODAL -->
+<div class="modal-bg" id="mistakesModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:16px; color:var(--primary-dark);">📓 Xatolar Daftari</h2>
+      <button class="btn btn-danger btn-sm" onclick="clearAllMistakes()">Tozalash</button>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">
+      Test, eshitib yozish va AI suhbatdagi xatolaringiz shu yerda avtomatik yig'iladi:
+    </p>
+    <div id="mistakesListContainer"></div>
+    <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top:10px;" onclick="closeMistakesModal()">Yopish</button>
+  </div>
+</div>
+
+<script>
+  const memStore = {};
+  const safeStore = {
+    get(k, defVal = "") {
+      try { const v = localStorage.getItem(k); return v !== null ? v : defVal; }
+      catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : defVal; }
+    },
+    set(k, v) {
+      try { localStorage.setItem(k, v); }
+      catch (e) { memStore[k] = String(v); }
+    },
+    remove(k) {
+      try { localStorage.removeItem(k); } catch (e) {}
+      delete memStore[k];
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Unified File Download (supports Android WebView Bridge + Mobile Chrome)
+  function triggerFileDownload(filename, content, mimeType) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+      window.AndroidBridge.saveFile(filename, content, mimeType);
+      return;
+    }
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  // UK / US Accent Preference (v6.0)
+  let ttsAccent = safeStore.get("tutor_accent", "en-US") || "en-US";
+  function applyAccentUI() {
+    const btn = document.getElementById("btnAccentToggle");
+    if (btn) btn.innerText = ttsAccent === "en-GB" ? "🇬🇧 UK" : "🇺🇸 US";
+    if (window.AndroidBridge && typeof window.AndroidBridge.setAccent === "function") {
+      window.AndroidBridge.setAccent(ttsAccent);
+    }
+  }
+  function toggleAccent() {
+    ttsAccent = ttsAccent === "en-US" ? "en-GB" : "en-US";
+    safeStore.set("tutor_accent", ttsAccent);
+    applyAccentUI();
+    speakText(ttsAccent === "en-GB" ? "British English accent selected." : "American English accent selected.", 0.95);
+  }
+
+  // Unified TTS (supports Android WebView Bridge + Web SpeechSynthesis with UK/US accent)
+  function speakText(text, rate = 0.92, overrideAccent = null) {
+    if (!text) return;
+    const langTag = overrideAccent || ttsAccent || "en-US";
+    if (window.AndroidBridge && typeof window.AndroidBridge.speakWithAccent === "function") {
+      window.AndroidBridge.speakWithAccent(text, rate, langTag);
+      return;
+    }
+    if (window.AndroidBridge && typeof window.AndroidBridge.speak === "function") {
+      window.AndroidBridge.speak(text, rate);
+      return;
+    }
+    if (!("speechSynthesis" in window)) {
+      alert("Qurilmangiz brauzeri ovozli o'qishni (TTS) qo'llab-quvvatlamaydi.");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = langTag;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const matchedVoice = voices.find(v => v.lang && v.lang.replace("_", "-").toLowerCase().startsWith(langTag.toLowerCase()));
+      if (matchedVoice) u.voice = matchedVoice;
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  // Unified Speech-to-Text (supports Android Bridge callback + Web SpeechRecognition)
+  let activeSpeechTarget = "chat"; // "chat" | "pronunciation"
+  window.onNativeSpeechResult = function(transcript) {
+    const micBtn = document.getElementById("btnMic");
+    if (micBtn) micBtn.innerText = "🎤";
+    const pronBtn = document.getElementById("btnPronMic");
+    if (pronBtn) { pronBtn.disabled = false; pronBtn.innerText = "🎤 Mikrofonga o'qish"; }
+
+    if (!transcript) return;
+    if (activeSpeechTarget === "pronunciation") {
+      evaluatePronunciationTranscript(transcript);
+    } else {
+      document.getElementById("chatInput").value = transcript;
+      sendChat();
+    }
+  };
+  window.onNativeSpeechError = function(errMsg) {
+    const micBtn = document.getElementById("btnMic");
+    if (micBtn) micBtn.innerText = "🎤";
+    const pronBtn = document.getElementById("btnPronMic");
+    if (pronBtn) { pronBtn.disabled = false; pronBtn.innerText = "🎤 Mikrofonga o'qish"; }
+    alert(errMsg || "Ovoz aniqlanmadi. Mikrofon ruxsatini tekshiring.");
+  };
+
+  function startSpeechRecognition(targetMode) {
+    activeSpeechTarget = targetMode;
+    if (window.AndroidBridge && typeof window.AndroidBridge.startListening === "function") {
+      if (targetMode === "chat") document.getElementById("btnMic").innerText = "🎙️...";
+      if (targetMode === "pronunciation") {
+        const pb = document.getElementById("btnPronMic");
+        if (pb) { pb.disabled = true; pb.innerText = "🎙️ Eshitilmoqda..."; }
+      }
+      window.AndroidBridge.startListening();
+      return;
+    }
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      alert("Brauzeringiz ovozli kiritishni qo'llab-quvvatlamaydi. Google Chrome yoki Android APK dan foydalaning.");
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    if (targetMode === "chat") document.getElementById("btnMic").innerText = "🎙️...";
+    if (targetMode === "pronunciation") {
+      const pb = document.getElementById("btnPronMic");
+      if (pb) { pb.disabled = true; pb.innerText = "🎙️ Eshitilmoqda..."; }
+    }
+    rec.onresult = (e) => window.onNativeSpeechResult(e.results[0][0].transcript);
+    rec.onerror = () => window.onNativeSpeechError("Ovoz aniqlanmadi. Mikrofon ruxsatini tekshiring.");
+    rec.onend = () => {
+      const micBtn = document.getElementById("btnMic");
+      if (micBtn) micBtn.innerText = "🎤";
+      const pb = document.getElementById("btnPronMic");
+      if (pb) { pb.disabled = false; pb.innerText = "🎤 Mikrofonga o'qish"; }
+    };
+    rec.start();
+  }
+
+  const CURRICULUM = [
+    {
+      id: 0,
+      name: "0-bosqich (Alifbo va Asoslar)",
+      badge: "LEVEL 0 • START FROM ZERO",
+      title: "1-qadam: Ingliz alifbosi, talaffuz va eng birinchi iboralar",
+      theory: `
+        <p>Ingliz tilida <b>26 ta harf</b> va <b>44 ta tovush</b> bor. Yozilishi va o'qilishi farq qiladi, shuning uchun so'zlarni ovoz chiqarib eshitish juda muhim.</p>
+        <h3>Eng muhim 5 ta boshlang'ich ibora:</h3>
+        <ul>
+          <li><b>Hello! / Hi!</b> — Salom!</li>
+          <li><b>My name is...</b> — Mening ismim...</li>
+          <li><b>How are you?</b> — Qalaysiz?</li>
+          <li><b>I am fine, thank you.</b> — Yaxshiman, rahmat.</li>
+          <li><b>Nice to meet you!</b> — Tanishganimdan xursandman!</li>
+        </ul>
+      `,
+      quizzes: [
+        { q: "«Tanishganimdan xursandman» ingliz tilida qanday bo'ladi?", options: ["How are you?", "Nice to meet you!", "See you tomorrow"], answer: 1 },
+        { q: "Ingliz alifbosida nechta harf bor?", options: ["24 ta", "26 ta", "29 ta"], answer: 1 },
+        { q: "«Qalaysiz?» savolining to'g'ri shakli qaysi?", options: ["How are you?", "Who are you?", "Where are you?"], answer: 0 }
+      ],
+      scrambles: [
+        { uz: "Tanishganimdan xursandman!", en: "Nice to meet you" },
+        { uz: "Men yaxshiman, rahmat.", en: "I am fine thank you" }
+      ],
+      dictations: [
+        "Hello, nice to meet you.",
+        "I drink water every morning.",
+        "My name is Ali and I am from Uzbekistan."
+      ],
+      ieltsListening: {
+        title: "0-bosqich: Tanishuv dialogi",
+        script: "Hello! My name is Sarah. I am twenty-two years old and I live in London. Every morning I drink coffee and read a book.",
+        questions: [
+          { prompt: "Sarah is ___ years old.", answer: "twenty-two", alt: "22" },
+          { prompt: "She lives in ___.", answer: "london", alt: "london" }
+        ]
+      },
+      vocab: [
+        { en: "Hello", ph: "/həˈləʊ/", uz: "Salom", ex: "Hello! Welcome to our class." },
+        { en: "Thank you", ph: "/θæŋk juː/", uz: "Rahmat", ex: "Thank you for your help." },
+        { en: "Please", ph: "/pliːz/", uz: "Iltimos", ex: "Speak slowly, please." },
+        { en: "Name", ph: "/neɪm/", uz: "Ism", ex: "What is your name?" },
+        { en: "Water", ph: "/ˈwɔːtər/", uz: "Suv", ex: "I drink water every morning." }
+      ]
+    },
+    {
+      id: 1,
+      name: "1-bosqich (A1 Elementary)",
+      badge: "LEVEL A1 • GRAMMAR FOUNDATIONS",
+      title: "2-qadam: «To be» fe'li va Present Simple zamoni",
+      theory: `
+        <p><b>To be (am / is / are)</b> — «bo'lmoq» fe'li holat, kasb va sifatni bildiradi:</p>
+        <ul>
+          <li><b>I am</b> a student. (Men talabaman.)</li>
+          <li><b>He / She / It is</b> busy. (U band.)</li>
+          <li><b>We / You / They are</b> ready. (Biz tayyormiz.)</li>
+        </ul>
+        <h3>Present Simple (Doimiy odatlar):</h3>
+        <p>Har kuni takrorlanadigan ishlar uchun ishlatiladi: <i>I study English every day.</i> (He/She/It bilan fe'lga <b>-s</b> qo'shiladi: <i>He works</i>).</p>
+      `,
+      quizzes: [
+        { q: "To'g'ri gapni toping: «U har kuni ingliz tilini o'rganadi»", options: ["She study English every day.", "She studies English every day.", "She studying English every day."], answer: 1 },
+        { q: "«Ular talabalar» gapini to'g'ri tuzing:", options: ["They is students.", "They am students.", "They are students."], answer: 2 },
+        { q: "«Men 20 yoshdaman» ingliz tilida qanday aytiladi?", options: ["I have 20 years.", "I am 20 years old.", "I is 20 years old."], answer: 1 }
+      ],
+      scrambles: [
+        { uz: "U har kuni ingliz tilini o'rganadi.", en: "She studies English every day" },
+        { uz: "Mening akam Toshkentda ishlaydi.", en: "My brother works in Tashkent" }
+      ],
+      dictations: [
+        "She studies English every day.",
+        "My brother works in a big office.",
+        "We are ready for the English lesson."
+      ],
+      ieltsListening: {
+        title: "A1: Kundalik jadval",
+        script: "David wakes up at seven o'clock every morning. He goes to the university by bus and studies computer science.",
+        questions: [
+          { prompt: "David wakes up at ___ o'clock.", answer: "seven", alt: "7" },
+          { prompt: "He goes to the university by ___.", answer: "bus", alt: "bus" }
+        ]
+      },
+      vocab: [
+        { en: "Every day", ph: "/ˈevri deɪ/", uz: "Har kuni", ex: "I practice English every day." },
+        { en: "Understand", ph: "/ˌʌndərˈstænd/", uz: "Tushunmoq", ex: "I understand this rule now." },
+        { en: "Work", ph: "/wɜːrk/", uz: "Ishlamoq", ex: "My brother works in Tashkent." },
+        { en: "Family", ph: "/ˈfæməli/", uz: "Oila", ex: "I love my family very much." },
+        { en: "Friend", ph: "/frend/", uz: "Do'st", ex: "He is my best friend." }
+      ]
+    },
+    {
+      id: 2,
+      name: "2-bosqich (A2 Pre-Intermediate)",
+      badge: "LEVEL A2 • PAST & FUTURE",
+      title: "3-qadam: O'tgan (Past Simple) va Kelasi (Future) zamonlar",
+      theory: `
+        <p><b>Past Simple</b> — o'tmishda tugallangan ish-harakatlar (<i>yesterday, last week</i>):</p>
+        <ul>
+          <li>To'g'ri fe'llar: <b>-ed</b> qo'shiladi (<i>worked, played</i>).</li>
+          <li>Noto'g'ri fe'llar: 2-shakl ishlatiladi (<i>go → went, buy → bought</i>).</li>
+          <li>So'roq va inkor: <b>Did / Didn't</b> (<i>Did you go? I didn't see.</i>).</li>
+        </ul>
+        <h3>Future Simple (Kelasi zamon):</h3>
+        <p><b>Will + Fe'l</b>: <i>I will pass the IELTS exam!</i> (Men IELTS imtihonidan o'taman!)</p>
+      `,
+      quizzes: [
+        { q: "«Men kecha kitob sotib oldim» (buy → bought):", options: ["I buyed a book yesterday.", "I bought a book yesterday.", "I will buy a book yesterday."], answer: 1 },
+        { q: "«Kecha maktabga bordingmi?» savolining to'g'ri shakli:", options: ["Did you go to school yesterday?", "Did you went to school yesterday?", "Do you went to school yesterday?"], answer: 0 },
+        { q: "Kelasi zamon (Future Simple) to'g'ri ishlatilgan gapni toping:", options: ["She will travels tomorrow.", "She will travel tomorrow.", "She willing travel tomorrow."], answer: 1 }
+      ],
+      scrambles: [
+        { uz: "Biz kecha Samarqandga bordik.", en: "We visited Samarkand yesterday" },
+        { uz: "Men ertaga yangi darsni boshlayman.", en: "I will start a new lesson tomorrow" }
+      ],
+      dictations: [
+        "We visited Samarkand yesterday.",
+        "Watching English movies improves your listening.",
+        "She decided to study abroad next year."
+      ],
+      ieltsListening: {
+        title: "A2: Sayohat rejasi",
+        script: "Last weekend, Emma bought a train ticket to Bukhara. The journey took four hours, and she stayed in a small hotel near the old city.",
+        questions: [
+          { prompt: "Emma bought a ___ ticket to Bukhara.", answer: "train", alt: "train" },
+          { prompt: "The journey took ___ hours.", answer: "four", alt: "4" }
+        ]
+      },
+      vocab: [
+        { en: "Yesterday", ph: "/ˈjestərdeɪ/", uz: "Kecha", ex: "We visited Samarkand yesterday." },
+        { en: "Tomorrow", ph: "/təˈmɑːrəʊ/", uz: "Ertaga", ex: "I will start a new lesson tomorrow." },
+        { en: "Improve", ph: "/ɪmˈpruːv/", uz: "Yaxshilamoq", ex: "Watching movies improves listening." },
+        { en: "Journey", ph: "/ˈdʒɜːrni/", uz: "Sayohat, yo'l", ex: "Learning a language is a great journey." },
+        { en: "Decide", ph: "/dɪˈsaɪd/", uz: "Qaror qilmoq", ex: "She decided to study abroad." }
+      ]
+    },
+    {
+      id: 3,
+      name: "3-bosqich (B1 Intermediate)",
+      badge: "LEVEL B1 • FLUENCY & CONNECTIONS",
+      title: "4-qadam: Present Perfect va Conditionals (Shart gaplar)",
+      theory: `
+        <p><b>Present Perfect (have/has + V3)</b> — natijasi hozir bilan bog'liq bo'lgan yoki hayotiy tajribani bildiruvchi zamon:</p>
+        <ul>
+          <li><i>I <b>have lived</b> in Qarshi for 5 years.</i> (Men 5 yildan beri Qarshida yashayman.)</li>
+          <li><i>She <b>has already finished</b> her homework.</i></li>
+        </ul>
+        <h3>1-tur Shart gaplar (First Conditional):</h3>
+        <p><b>If + Present Simple, will + V1</b>: <i>If you practice daily, you will speak fluently.</i></p>
+      `,
+      quizzes: [
+        { q: "Gapni to'ldiring: «If it rains tomorrow, we ___ at home.»", options: ["stay", "will stay", "stayed"], answer: 1 },
+        { q: "Present Perfect zamonidagi to'g'ri gapni toping:", options: ["I have finished my work.", "I has finished my work.", "I have finish my work."], answer: 0 },
+        { q: "«Men hech qachon Londonda bo'lmaganman» gapining tarjimasi:", options: ["I have never been to London.", "I never was to London.", "I am never been to London."], answer: 0 }
+      ],
+      scrambles: [
+        { uz: "Agar har kuni mashq qilsangiz, ravon gapirasiz.", en: "If you practice daily you will speak fluently" },
+        { uz: "Ingliz tili global ish imkoniyatlarini yaratadi.", en: "English creates global job opportunities" }
+      ],
+      dictations: [
+        "If you practice daily, you will speak fluently.",
+        "English creates global job opportunities for young people.",
+        "The test was difficult; however, I passed it."
+      ],
+      ieltsListening: {
+        title: "B1: Kutubxona a'zoligi (IELTS Section 1)",
+        script: "Welcome to the City Central Library. Membership is completely free for university students. You can borrow up to six books for three weeks.",
+        questions: [
+          { prompt: "Membership is free for university ___.", answer: "students", alt: "students" },
+          { prompt: "You can borrow up to ___ books.", answer: "six", alt: "6" }
+        ]
+      },
+      vocab: [
+        { en: "Experience", ph: "/ɪkˈspɪriəns/", uz: "Tajriba", ex: "Teaching gives you valuable experience." },
+        { en: "Opportunity", ph: "/ˌɑːpərˈtuːnəti/", uz: "Imkoniyat", ex: "English creates global job opportunities." },
+        { en: "Achieve", ph: "/əˈtʃiːv/", uz: "Erishmoq", ex: "Hard work helps you achieve your goals." },
+        { en: "Confident", ph: "/ˈkɑːnfɪdənt/", uz: "O'ziga ishongan", ex: "Speak slowly and sound confident." },
+        { en: "However", ph: "/haʊˈevər/", uz: "Biroq, shunga qaramay", ex: "The test was hard; however, I passed." }
+      ]
+    },
+    {
+      id: 4,
+      name: "4-bosqich (B2 Upper-Intermediate)",
+      badge: "LEVEL B2 • ACADEMIC ENGLISH",
+      title: "5-qadam: Passive Voice va Akademik bog'lovchilar",
+      theory: `
+        <p>IELTS Writing va Reading uchun <b>Passive Voice (Majhul nisbat)</b> va akademik bog'lovchilar shart:</p>
+        <ul>
+          <li><b>Passive:</b> <i>English <b>is spoken</b> all over the world.</i></li>
+          <li><b>Sabab-natija:</b> <i>Therefore (shuning uchun), Consequently (natijada), Due to (...sababli).</i></li>
+          <li><b>Qarama-qarshilik:</b> <i>Although (...ga qaramay), Nevertheless (shunga qaramasdan), Whereas (holbuki).</i></li>
+        </ul>
+      `,
+      quizzes: [
+        { q: "Qaysi so'z «Shunga qaramay / Biroq» ma'nosida akademik esselarda ishlatiladi?", options: ["Nevertheless", "Because", "For example"], answer: 0 },
+        { q: "Passive Voice (Majhul nisbat) gapini toping:", options: ["People speak English globally.", "English is spoken globally.", "English speaking globally."], answer: 1 },
+        { q: "«Natijada» ma'nosini beruvchi akademik bog'lovchi qaysi?", options: ["Although", "Consequently", "Whereas"], answer: 1 }
+      ],
+      scrambles: [
+        { uz: "Muntazam mashqlar sog'liq uchun foydalidir.", en: "Regular exercise is beneficial for health" },
+        { uz: "Ingliz tilida butun dunyoda gaplashiladi.", en: "English is spoken all over the world" }
+      ],
+      dictations: [
+        "Regular exercise is beneficial for both physical and mental health.",
+        "Countries need sustainable energy sources for future generations.",
+        "There is a significant rise in technology use among students."
+      ],
+      ieltsListening: {
+        title: "B2: Ekologiya ma'ruzasi (IELTS Section 4)",
+        script: "Modern cities produce millions of tons of plastic waste annually. Consequently, environmental scientists recommend switching to sustainable packaging materials.",
+        questions: [
+          { prompt: "Cities produce millions of tons of ___ waste.", answer: "plastic", alt: "plastic" },
+          { prompt: "Scientists recommend switching to ___ packaging.", answer: "sustainable", alt: "sustainable" }
+        ]
+      },
+      vocab: [
+        { en: "Significant", ph: "/sɪɡˈnɪfɪkənt/", uz: "Muhim, sezilarli", ex: "There is a significant rise in technology use." },
+        { en: "Consequently", ph: "/ˈkɑːnsɪkwəntli/", uz: "Natijada", ex: "He didn't prepare; consequently, he failed." },
+        { en: "Beneficial", ph: "/ˌbenɪˈfɪʃl/", uz: "Foydali", ex: "Regular exercise is beneficial for health." },
+        { en: "Sustainable", ph: "/səˈsteɪnəbl/", uz: "Barqaror", ex: "Countries need sustainable energy sources." },
+        { en: "Controversial", ph: "/ˌkɑːntrəˈvɜːrʃl/", uz: "Bahsli", ex: "Artificial intelligence is a controversial topic." }
+      ]
+    },
+    {
+      id: 5,
+      name: "5-bosqich (IELTS 7.0–8.5)",
+      badge: "LEVEL C1 • IELTS MASTERY",
+      title: "6-qadam: IELTS 4 ta bo'lim strategiyasi (7.5+ Band)",
+      theory: `
+        <p><b>IELTS (International English Language Testing System)</b> 4 ta bo'limdan iborat:</p>
+        <ul>
+          <li><b>Listening (40 savol):</b> Kalit so'zlarni oldindan belgilang, sinonimlarga e'tibor bering.</li>
+          <li><b>Reading (40 savol / 60 daqiqa):</b> <i>Skimming</i> (umumiy mazmun) va <i>Scanning</i> (aniq fakt qidirish) texnikasini qo'llang.</li>
+          <li><b>Writing (Task 1 + Task 2):</b> Task 2 kamida 250 so'z: <i>Introduction → Body 1 → Body 2 → Conclusion</i>.</li>
+          <li><b>Speaking (11–14 daqiqa):</b> Qisqa «Yes/No» demang — har doim <i>Sabab + Misol</i> bilan kengaytiring.</li>
+        </ul>
+      `,
+      quizzes: [
+        { q: "IELTS Writing Task 2 esse kamida nechta so'zdan iborat bo'lishi shart?", options: ["150 so'z", "250 so'z", "500 so'z"], answer: 1 },
+        { q: "IELTS Speaking qismida yuqori ball (7.5+) olish uchun eng to'g'ri strategiya qaysi?", options: ["Faqat 'Yes' yoki 'No' deb qisqa javob berish", "Javobni fikr + sabab + aniq misol bilan kengaytirish", "Yodlangan matnni tez o'qib berish"], answer: 1 },
+        { q: "IELTS Reading bo'limida matndan aniq sana yoki ismni tez topish usuli nima deb ataladi?", options: ["Scanning", "Brainstorming", "Paraphrasing"], answer: 0 }
+      ],
+      scrambles: [
+        { uz: "Hukumatlar iqlim o'zgarishi ta'sirini yumshatishi kerak.", en: "Governments must mitigate climate change effects" },
+        { uz: "Texnologik taraqqiyot muqarrardir.", en: "Technological progress is inevitable" }
+      ],
+      dictations: [
+        "Governments must implement policies to mitigate climate change effects.",
+        "Smartphones have become ubiquitous in modern society.",
+        "Excessive screen time can be detrimental to sleep quality."
+      ],
+      ieltsListening: {
+        title: "IELTS 8.0: Akademik tadqiqot",
+        script: "A substantial proportion of public funding has been allocated to renewable energy research, as fossil fuel depletion is now considered inevitable.",
+        questions: [
+          { prompt: "Funding was allocated to renewable ___ research.", answer: "energy", alt: "energy" },
+          { prompt: "Fossil fuel depletion is considered ___.", answer: "inevitable", alt: "inevitable" }
+        ]
+      },
+      vocab: [
+        { en: "Mitigate", ph: "/ˈmɪtɪɡeɪt/", uz: "Yumshatmoq, kamaytirmoq", ex: "Governments must mitigate climate change effects." },
+        { en: "Ubiquitous", ph: "/juːˈbɪkwɪtəs/", uz: "Hamma joyda mavjud", ex: "Smartphones have become ubiquitous in modern life." },
+        { en: "Substantial", ph: "/səbˈstænʃl/", uz: "Katta, salmoqli", ex: "A substantial amount of funding goes to education." },
+        { en: "Detrimental", ph: "/ˌdetrɪˈmentl/", uz: "Zararli", ex: "Excessive screen time is detrimental to sleep." },
+        { en: "Inevitable", ph: "/ɪnˈevɪtəbl/", uz: "Muqarrar", ex: "Technological progress is inevitable." }
+      ]
+    }
+  ];
+
+  // State Management
+  let currentLevel = Math.min(5, Math.max(0, parseInt(safeStore.get("tutor_level", "0"), 10) || 0));
+  let completedLevels = [];
+  try { completedLevels = JSON.parse(safeStore.get("tutor_completed", "[]")); } catch (e) { completedLevels = []; }
+  let currentQuizIndex = 0;
+
+  // Scramble State
+  let scrambleIndex = 0;
+  let scramblePool = [];
+  let scrambleSelected = [];
+
+  // Listening & Pronunciation State
+  let listenSubMode = "dictation";
+  let dictationIndex = 0;
+  let pronIndex = 0;
+  let showScriptFlag = false;
+
+  // Roleplay State
+  let currentRoleplay = "tutor";
+  const ROLEPLAYS = {
+    tutor: {
+      label: "🎓 Erkin O'qituvchi",
+      desc: "🛡️ <b>Erkin O'qituvchi:</b> xatolarni tuzatadi, xatolar daftariga yozadi va lug'at beradi.",
+      opening: "Hello! I am your 0-to-IELTS English Tutor. Ingliz tilida yozing yoki gapiring!",
+      sysPrompt: "You are a step-by-step English Tutor guiding an Uzbek student from Level 0 to IELTS 8.5."
+    },
+    airport: {
+      label: "✈️ Aeroportda",
+      desc: "✈️ <b>Roleplay — Aeroportda:</b> Ro'yxatdan o'tish (Check-in) va pasport nazorati suhbati.",
+      opening: "Good morning! Welcome to Tashkent International Airport. May I see your passport and ticket, please? Where are you flying today?",
+      sysPrompt: "Act as an airport check-in & customs officer speaking with a traveler from Uzbekistan. Keep the roleplay realistic, polite, and encouraging."
+    },
+    interview: {
+      label: "💼 Ish suhbati",
+      desc: "💼 <b>Roleplay — Ish suhbati (Job Interview):</b> HR menejer bilan ingliz tilida suhbat.",
+      opening: "Hello and welcome! Thank you for coming to this job interview today. Could you please tell me a little bit about yourself and your skills?",
+      sysPrompt: "Act as a friendly HR hiring manager conducting a job interview in English with an Uzbek candidate. Ask one interview question at a time."
+    },
+    doctor: {
+      label: "🏥 Shifokor qabulida",
+      desc: "🏥 <b>Roleplay — Shifokor qabulida:</b> Sog'liq va shikoyatlarni tushuntirish mashqi.",
+      opening: "Hello, please have a seat. I am Doctor Smith. What seems to be the problem today, and how long have you felt this way?",
+      sysPrompt: "Act as a caring medical doctor speaking with a patient in English. Ask clear follow-up questions about symptoms."
+    },
+    ielts_examiner: {
+      label: "🎤 IELTS Imtihonchi",
+      desc: "🎤 <b>Roleplay — IELTS Speaking Imtihonchi:</b> Rasmiy Part 1, 2 va 3 savol-javob.",
+      opening: "Good afternoon. My name is Examiner Sarah. Can you tell me your full name, and do you work or are you a student?",
+      sysPrompt: "Act as an official IELTS Speaking Examiner. Conduct a realistic IELTS Speaking test one question at a time, and give brief Band score tips."
+    }
+  };
+
+  // Vocabulary, SRS (Spaced Repetition) & Matching Game State
+  let displayedVocab = [];
+  let vocabViewMode = "list";
+  let fcIndex = 0;
+  let fcFlipped = false;
+  let fcOnlyDue = false;
+  let srsData = {}; // { "Hello": { intervalDays: 1, nextReview: timestamp, reps: 1 } }
+  try { srsData = JSON.parse(safeStore.get("tutor_srs_data", "{}")); } catch (e) { srsData = {}; }
+
+  // Matching Game State
+  let matchLeft = [];
+  let matchRight = [];
+  let selectedLeftIdx = null;
+  let selectedRightIdx = null;
+  let matchedPairs = new Set();
+
+  // Mistakes Notebook State
+  let mistakesList = [];
+  try { mistakesList = JSON.parse(safeStore.get("tutor_mistakes", "[]")); } catch (e) { mistakesList = []; }
+
+  // Chat History
+  let chatHistory = [];
+  try { chatHistory = JSON.parse(safeStore.get("tutor_chat_history", "[]")); } catch (e) { chatHistory = []; }
+  let isBusy = false;
+
+  // Daily Goal & Streak
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  let dailyStats = { date: getTodayKey(), quizDone: false, vocabCount: 0, listenDone: false, chatDone: false };
+  try {
+    const savedDaily = JSON.parse(safeStore.get("tutor_daily_stats", "{}"));
+    if (savedDaily.date === getTodayKey()) dailyStats = Object.assign(dailyStats, savedDaily);
+  } catch (e) {}
+
+  let streakData = { count: 0, lastActiveDate: "" };
+  try { streakData = JSON.parse(safeStore.get("tutor_streak", '{"count":0,"lastActiveDate":""}')); } catch (e) {}
+
+  function recordActivity(type) {
+    const today = getTodayKey();
+    if (dailyStats.date !== today) {
+      dailyStats = { date: today, quizDone: false, vocabCount: 0, listenDone: false, chatDone: false };
+    }
+    if (type === "quiz") dailyStats.quizDone = true;
+    if (type === "vocab") dailyStats.vocabCount += 1;
+    if (type === "listen") dailyStats.listenDone = true;
+    if (type === "chat") dailyStats.chatDone = true;
+    safeStore.set("tutor_daily_stats", JSON.stringify(dailyStats));
+
+    if (streakData.lastActiveDate !== today) {
+      const yesterday = new Date(Date.now() - 86400000);
+      const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+      streakData.count = (streakData.lastActiveDate === yKey) ? streakData.count + 1 : 1;
+      streakData.lastActiveDate = today;
+      safeStore.set("tutor_streak", JSON.stringify(streakData));
+    }
+    updateDailyUI();
+  }
+
+  function updateDailyUI() {
+    document.getElementById("streakLabel").innerText = `🔥 ${streakData.count} kun streak`;
+    const tQuiz = document.getElementById("taskQuiz");
+    const tVocab = document.getElementById("taskVocab");
+    const tListen = document.getElementById("taskListen");
+    const tChat = document.getElementById("taskChat");
+
+    tQuiz.classList.toggle("done", dailyStats.quizDone);
+    tQuiz.innerText = dailyStats.quizDone ? "✅ 1 ta test" : "⬜ 1 ta test";
+
+    const vDone = dailyStats.vocabCount >= 3;
+    tVocab.classList.toggle("done", vDone);
+    tVocab.innerText = vDone ? "✅ 3 ta so'z" : `⬜ ${Math.min(3, dailyStats.vocabCount)}/3 so'z`;
+
+    tListen.classList.toggle("done", dailyStats.listenDone);
+    tListen.innerText = dailyStats.listenDone ? "✅ 1 ta tinglash" : "⬜ 1 ta tinglash";
+
+    tChat.classList.toggle("done", dailyStats.chatDone);
+    tChat.innerText = dailyStats.chatDone ? "✅ 1 ta suhbat" : "⬜ 1 ta suhbat";
+
+    const rTime = safeStore.get("tutor_reminder_time", "");
+    document.getElementById("reminderTimeTag").innerText = rTime ? `(⏰ ${rTime})` : "";
+    document.getElementById("mistakeBadgeCount").innerText = String(mistakesList.length);
+  }
+
+  // Dark Mode
+  function applyDarkMode() {
+    const isDark = safeStore.get("tutor_dark_mode", "0") === "1";
+    document.body.classList.toggle("dark", isDark);
+    document.getElementById("btnDarkToggle").innerText = isDark ? "☀️" : "🌓";
+  }
+  function toggleDarkMode() {
+    const next = safeStore.get("tutor_dark_mode", "0") === "1" ? "0" : "1";
+    safeStore.set("tutor_dark_mode", next);
+    applyDarkMode();
+  }
+
+  // Mistakes Notebook Helper
+  function logMistake(source, wrongText, correctionText) {
+    if (!wrongText || !correctionText) return;
+    const exists = mistakesList.some(m => m.wrong === wrongText && m.correction === correctionText);
+    if (exists) return;
+    mistakesList.unshift({
+      id: Date.now() + Math.random(),
+      source,
+      wrong: wrongText,
+      correction: correctionText,
+      date: getTodayKey()
+    });
+    if (mistakesList.length > 50) mistakesList = mistakesList.slice(0, 50);
+    safeStore.set("tutor_mistakes", JSON.stringify(mistakesList));
+    updateDailyUI();
+  }
+
+  function openMistakesModal() {
+    renderMistakesList();
+    document.getElementById("mistakesModal").classList.add("open");
+  }
+  function closeMistakesModal() {
+    document.getElementById("mistakesModal").classList.remove("open");
+  }
+  function removeMistake(idx) {
+    mistakesList.splice(idx, 1);
+    safeStore.set("tutor_mistakes", JSON.stringify(mistakesList));
+    updateDailyUI();
+    renderMistakesList();
+  }
+  function clearAllMistakes() {
+    mistakesList = [];
+    safeStore.set("tutor_mistakes", "[]");
+    updateDailyUI();
+    renderMistakesList();
+  }
+  function renderMistakesList() {
+    const box = document.getElementById("mistakesListContainer");
+    if (mistakesList.length === 0) {
+      box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">🎉 Hozircha saqlangan xatolar yo'q!</div>`;
+      return;
+    }
+    box.innerHTML = mistakesList.map((m, i) => `
+      <div class="card" style="padding:10px; border-left:4px solid var(--danger);">
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+          <span>📌 ${escapeHtml(m.source)} • ${escapeHtml(m.date)}</span>
+          <button class="btn btn-success btn-sm" style="padding:2px 7px; font-size:11px;" onclick="removeMistake(${i})">✅ O'zlashtirdim</button>
+        </div>
+        <p style="font-size:13px; color:var(--danger); margin-top:4px;">❌ ${escapeHtml(m.wrong)}</p>
+        <p style="font-size:13px; color:var(--success); margin-top:2px;">✅ ${escapeHtml(m.correction)}</p>
+      </div>
+    `).join("");
+  }
+
+  function init() {
+    applyDarkMode();
+    applyAccentUI();
+    updateModeUI();
+    updateProgressUI();
+    updateDailyUI();
+    selectLevel(currentLevel);
+    if (chatHistory.length > 0) {
+      chatHistory.forEach(item => {
+        const txt = item.parts?.[0]?.text || "";
+        if (item.role === "user") addUserMessage(txt, false);
+        else if (item.role === "model") addAiMessage(txt, false);
+      });
+    } else {
+      addAiMessage(ROLEPLAYS.tutor.opening + " (" + CURRICULUM[currentLevel].name + ")", false);
+    }
+  }
+
+  function updateModeUI() {
+    const hasKey = Boolean(safeStore.get("gemini_api_key", "").trim());
+    document.getElementById("modeBadgeBtn").innerText = hasKey ? "🔑 AI" : "🔑 API";
+  }
+
+  function updateProgressUI() {
+    const count = completedLevels.length;
+    const pct = Math.round((count / CURRICULUM.length) * 100);
+    document.getElementById("progressLabel").innerText = `O'zlashtirish: ${count} / ${CURRICULUM.length} bosqich (${pct}%)`;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.querySelectorAll(".lvl-chip").forEach((el, i) => {
+      el.classList.toggle("completed", completedLevels.includes(i));
+    });
+  }
+
+  function selectLevel(idx) {
+    currentLevel = idx;
+    currentQuizIndex = 0;
+    scrambleIndex = 0;
+    dictationIndex = 0;
+    pronIndex = 0;
+    showScriptFlag = false;
+    fcIndex = 0;
+    fcFlipped = false;
+    safeStore.set("tutor_level", String(idx));
+    document.querySelectorAll(".lvl-chip").forEach((el, i) => {
+      el.classList.toggle("active", i === idx);
+    });
+    const lvl = CURRICULUM[idx];
+    document.getElementById("headerLevelText").innerText = "Bosqich: " + lvl.name;
+    initScrambleState();
+    renderLesson(lvl);
+    renderListenSection();
+    renderVocab(getCombinedLevelVocab(idx));
+  }
+
+  // ==================== TAB 1: LESSONS + QUIZ + SCRAMBLE ====================
+  function initScrambleState() {
+    const lvl = CURRICULUM[currentLevel];
+    const item = lvl.scrambles[scrambleIndex % lvl.scrambles.length];
+    const words = item.en.split(" ");
+    scramblePool = words.map((w, idx) => ({ id: idx, text: w }));
+    // Deterministic-friendly shuffle
+    for (let i = scramblePool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [scramblePool[i], scramblePool[j]] = [scramblePool[j], scramblePool[i]];
+    }
+    scrambleSelected = [];
+  }
+
+  function renderLesson(lvl) {
+    const qObj = lvl.quizzes[currentQuizIndex % lvl.quizzes.length];
+    const scrObj = lvl.scrambles[scrambleIndex % lvl.scrambles.length];
+    const nextBtn = lvl.id < CURRICULUM.length - 1
+      ? `<button class="btn btn-accent" style="margin-top:12px; width:100%; justify-content:center;" onclick="selectLevel(${lvl.id + 1})">Keyingi bosqichga o'tish (${escapeHtml(CURRICULUM[lvl.id + 1].name)}) ➡️</button>`
+      : `<button class="btn btn-accent" style="margin-top:12px; width:100%; justify-content:center;" onclick="switchTab('ielts', document.querySelectorAll('.nav-item')[4])">🎓 IELTS Imtihon Simulyatoriga o'tish</button>`;
+
+    const selectedIds = new Set(scrambleSelected.map(x => x.id));
+
+    document.getElementById("lessonContainer").innerHTML = `
+      <div class="card">
+        <span class="badge">${escapeHtml(lvl.badge)}</span>
+        <h2>${escapeHtml(lvl.title)}</h2>
+        ${lvl.theory}
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>📝 Bilimni tekshirish (${(currentQuizIndex % lvl.quizzes.length) + 1}/${lvl.quizzes.length}-savol)</h3>
+          <button class="btn btn-outline btn-sm" onclick="nextQuizQuestion()">🔄 Boshqa savol</button>
+        </div>
+        <p style="font-weight:600; margin:6px 0;">${escapeHtml(qObj.q)}</p>
+        <div id="quizOptions">
+          ${qObj.options.map((opt, i) => `<button class="quiz-opt" onclick="checkQuiz(this, ${i}, ${qObj.answer})">${escapeHtml(opt)}</button>`).join("")}
+        </div>
+        <p id="quizFeedback" style="margin-top:8px; font-weight:600; font-size:13px;"></p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>🧩 Gap yig'ish o'yini (Sentence Scramble)</h3>
+          <button class="btn btn-outline btn-sm" onclick="nextScramble()">🔄 Boshqa gap</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-top:4px;">🇺🇿 Tarjima: <b>"${escapeHtml(scrObj.uz)}"</b></p>
+        <div class="answer-zone" id="scrambleAnswerZone">
+          ${scrambleSelected.length === 0 ? '<span style="font-size:12px; color:var(--muted);">Pastdagi so\'zlarni ketma-ket bosing...</span>' :
+            scrambleSelected.map((w, idx) => `<span class="word-chip placed" onclick="removeScrambleWord(${idx})">${escapeHtml(w.text)}</span>`).join("")}
+        </div>
+        <div class="word-bank">
+          ${scramblePool.map(w => `<span class="word-chip ${selectedIds.has(w.id) ? 'used' : ''}" onclick="pickScrambleWord(${w.id})">${escapeHtml(w.text)}</span>`).join("")}
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn btn-outline btn-sm" onclick="resetCurrentScramble()">Tozalash</button>
+          <button class="btn btn-success btn-sm" onclick="checkScramble()">✅ Tekshirish</button>
+        </div>
+        <p id="scrambleFeedback" style="margin-top:8px; font-weight:600; font-size:13px;"></p>
+        ${nextBtn}
+      </div>
+    `;
+  }
+
+  function pickScrambleWord(id) {
+    const found = scramblePool.find(w => w.id === id);
+    if (found && !scrambleSelected.some(x => x.id === id)) {
+      scrambleSelected.push(found);
+      renderLesson(CURRICULUM[currentLevel]);
+    }
+  }
+  function removeScrambleWord(pos) {
+    scrambleSelected.splice(pos, 1);
+    renderLesson(CURRICULUM[currentLevel]);
+  }
+  function resetCurrentScramble() {
+    scrambleSelected = [];
+    renderLesson(CURRICULUM[currentLevel]);
+  }
+  function nextScramble() {
+    scrambleIndex++;
+    initScrambleState();
+    renderLesson(CURRICULUM[currentLevel]);
+  }
+  function checkScramble() {
+    const scrObj = CURRICULUM[currentLevel].scrambles[scrambleIndex % CURRICULUM[currentLevel].scrambles.length];
+    const userBuilt = scrambleSelected.map(w => w.text).join(" ").trim();
+    const fb = document.getElementById("scrambleFeedback");
+    if (!userBuilt) return;
+    if (userBuilt.toLowerCase() === scrObj.en.toLowerCase()) {
+      fb.style.color = "#16a34a";
+      fb.innerText = "✅ Ajoyib! Gap 100% to'g'ri tuzildi!";
+      speakText(scrObj.en);
+    } else {
+      fb.style.color = "#dc2626";
+      fb.innerText = `❌ Noto'g'ri tartib. To'g'ri gap: "${scrObj.en}"`;
+      logMistake("Gap yig'ish o'yini", userBuilt, scrObj.en);
+    }
+  }
+
+  function nextQuizQuestion() {
+    currentQuizIndex++;
+    renderLesson(CURRICULUM[currentLevel]);
+  }
+
+  function checkQuiz(btn, chosen, correct) {
+    const qObj = CURRICULUM[currentLevel].quizzes[currentQuizIndex % CURRICULUM[currentLevel].quizzes.length];
+    const opts = document.querySelectorAll(".quiz-opt");
+    opts.forEach((b, i) => {
+      b.disabled = true;
+      if (i === correct) b.classList.add("correct");
+      else if (i === chosen) b.classList.add("wrong");
+    });
+    const fb = document.getElementById("quizFeedback");
+    if (chosen === correct) {
+      fb.style.color = "#16a34a";
+      fb.innerText = "✅ Barakalla! Javob to'g'ri. Bosqich o'zlashtirildi!";
+      recordActivity("quiz");
+      if (!completedLevels.includes(currentLevel)) {
+        completedLevels.push(currentLevel);
+        safeStore.set("tutor_completed", JSON.stringify(completedLevels));
+        updateProgressUI();
+      }
+    } else {
+      fb.style.color = "#dc2626";
+      fb.innerText = "❌ Xato. Yashil rangdagi to'g'ri javobni o'rganing va «🔄 Boshqa savol» tugmasini bosing.";
+      logMistake("Grammatika testi", `${qObj.q} → ${qObj.options[chosen]}`, qObj.options[correct]);
+    }
+  }
+
+  // ==================== v6.0 DATA: IELTS READING, OFFLINE DICT & IDIOMS ====================
+  let customSavedVocab = [];
+  try { customSavedVocab = JSON.parse(safeStore.get("tutor_custom_vocab", "[]")); } catch (e) { customSavedVocab = []; }
+
+  function getCombinedLevelVocab(idx) {
+    const base = CURRICULUM[idx].vocab || [];
+    const seen = new Set(base.map(x => x.en.toLowerCase()));
+    const extras = customSavedVocab.filter(x => !seen.has(x.en.toLowerCase()));
+    return [...extras, ...base];
+  }
+
+  function saveWordToAnki(en, ph, uz, ex) {
+    if (!en) return;
+    const cleanEn = en.trim();
+    const exists = customSavedVocab.some(w => w.en.toLowerCase() === cleanEn.toLowerCase())
+      || CURRICULUM.some(l => (l.vocab || []).some(w => w.en.toLowerCase() === cleanEn.toLowerCase()));
+    if (!exists) {
+      customSavedVocab.unshift({ en: cleanEn, ph: ph || "", uz: uz || "Saqlangan so'z", ex: ex || cleanEn });
+      safeStore.set("tutor_custom_vocab", JSON.stringify(customSavedVocab));
+    }
+    scheduleWordSrs(cleanEn, false); // Mark as due today in Anki
+    recordActivity("vocab");
+    renderVocab(getCombinedLevelVocab(currentLevel));
+    alert(`✅ "${cleanEn}" Anki lug'at kartochkalariga qo'shildi!`);
+  }
+
+  const READING_PASSAGES = [
+    {
+      title: "0-bosqich: My Morning Routine in Tashkent",
+      badge: "LEVEL 0 READING • TAP ANY WORD",
+      passage: "My name is Aziza and I live in Tashkent. Every morning I wake up at seven o'clock. First, I wash my face and drink a glass of fresh water. Then I eat breakfast with my family. We usually drink green tea and eat warm bread. At eight o'clock, I walk to the bus stop and go to my university.",
+      questions: [
+        { q: "Aziza wakes up at seven o'clock every morning.", options: ["True", "False", "Not Given"], answer: 0, exp: "Matnda: 'Every morning I wake up at seven o'clock' deyilgan." },
+        { q: "She drinks black coffee for breakfast.", options: ["True", "False", "Not Given"], answer: 1, exp: "Matnda ular ko'k choy ('green tea') ichishlari yozilgan." },
+        { q: "Aziza studies computer science at university.", options: ["True", "False", "Not Given"], answer: 2, exp: "Qaysi fakultetda o'qishi matnda ko'rsatilmagan (Not Given)." }
+      ]
+    },
+    {
+      title: "1-bosqich (A1): A Weekend Trip to Samarkand",
+      badge: "LEVEL A1 READING • TAP ANY WORD",
+      passage: "Last Saturday, Bekzod and his friends traveled to Samarkand by high-speed train. The journey took only two hours and was very comfortable. They visited Registan Square and took many photographs. At noon, they ate delicious plov at a traditional restaurant near the market. Everyone enjoyed the historic architecture and friendly people.",
+      questions: [
+        { q: "How did Bekzod travel to Samarkand?", options: ["By bus", "By high-speed train", "By car"], answer: 1, exp: "Matnda: 'traveled to Samarkand by high-speed train' deyilgan." },
+        { q: "The train journey lasted five hours.", options: ["True", "False", "Not Given"], answer: 1, exp: "Sayohat atigi ikki soat ('only two hours') davom etgan." }
+      ]
+    },
+    {
+      title: "2-bosqich (A2): Why Sleep Matters for Memory",
+      badge: "LEVEL A2 READING • TAP ANY WORD",
+      passage: "Many students stay up late before an important exam, thinking extra study hours will improve their score. However, scientists have discovered that deep sleep helps the brain organize new information. When people sleep fewer than six hours, their concentration drops significantly the next day. Therefore, a regular sleep schedule is essential for effective learning.",
+      questions: [
+        { q: "Deep sleep helps the brain organize new information.", options: ["True", "False", "Not Given"], answer: 0, exp: "Matnda olimlar chuqur uyqu miyaga yangi ma'lumotlarni tartiblashga yordam berishini aniqlagani aytilgan." },
+        { q: "Sleeping less than six hours improves concentration.", options: ["True", "False", "Not Given"], answer: 1, exp: "6 soatdan kam uxlash diqqatni keskin pasaytiradi ('concentration drops significantly')." }
+      ]
+    },
+    {
+      title: "3-bosqich (B1): The Rise of Remote Work",
+      badge: "LEVEL B1 READING • TAP ANY WORD",
+      passage: "Over the past decade, advancements in cloud computing and video conferencing have transformed traditional office culture. Millions of employees now work remotely from home, saving hours of daily commuting time. While companies benefit from lower office expenses, managers must find creative ways to maintain team collaboration and prevent social isolation among staff.",
+      questions: [
+        { q: "Remote work eliminates all challenges for managers.", options: ["True", "False", "Not Given"], answer: 1, exp: "Menejerlar jamoaviy hamkorlikni saqlash va izolyatsiyaning oldini olish yo'llarini topishlari kerak." },
+        { q: "Employees save time by avoiding daily commuting.", options: ["True", "False", "Not Given"], answer: 0, exp: "Matnda: 'saving hours of daily commuting time' deyilgan." }
+      ]
+    },
+    {
+      title: "4-bosqich (B2): Urban Vertical Farming",
+      badge: "LEVEL B2 READING • TAP ANY WORD",
+      passage: "As global urban populations expand rapidly, transporting fresh produce across long distances generates substantial carbon emissions. Vertical farming addresses this challenge by growing crops in stacked indoor layers under controlled LED lighting. Although initial setup costs remain relatively high, hydroponic systems consume up to ninety percent less water than conventional agriculture and yield harvests year-round regardless of weather conditions.",
+      questions: [
+        { q: "Hydroponic vertical farms use more water than traditional farms.", options: ["True", "False", "Not Given"], answer: 1, exp: "Ular an'anaviy qishloq xo'jaligiga qaraganda 90% gacha kamroq suv sarflaydi ('consume up to ninety percent less water')." },
+        { q: "Vertical farms can produce crops throughout the entire year.", options: ["True", "False", "Not Given"], answer: 0, exp: "Matnda: 'yield harvests year-round regardless of weather conditions' deyilgan." },
+        { q: "Most governments subsidize vertical farming electricity bills.", options: ["True", "False", "Not Given"], answer: 2, exp: "Davlat subsidiyalari haqida matnda ma'lumot berilmagan (Not Given)." }
+      ]
+    },
+    {
+      title: "5-bosqich (IELTS 8.0+): Neuroplasticity and Bilingualism",
+      badge: "IELTS ACADEMIC PASSAGE • TAP ANY WORD",
+      passage: "For decades, linguists assumed that acquiring a second language in adulthood was severely constrained by a rigid biological window. Contemporary neuroimaging studies, however, demonstrate remarkable neuroplasticity across the lifespan. Bilingual individuals continuously exercise executive control networks to suppress interference between competing linguistic systems. Consequently, lifelong bilingualism not only enhances cognitive flexibility and attentional switching, but also appears to delay the clinical onset of neurodegenerative symptoms by several years.",
+      questions: [
+        { q: "Modern neuroimaging shows that brain plasticity continues throughout adulthood.", options: ["True", "False", "Not Given"], answer: 0, exp: "Matnda: 'demonstrate remarkable neuroplasticity across the lifespan' deyilgan." },
+        { q: "Bilingual speakers completely forget their first language when learning a second.", options: ["True", "False", "Not Given"], answer: 1, exp: "Ular ikki til tizimi o'rtasidagi aralashuvni boshqarish uchun ijro nazorati tarmoqlarini mashq qildiradilar." },
+        { q: "Lifelong bilingualism guarantees complete immunity from dementia.", options: ["True", "False", "Not Given"], answer: 1, exp: "To'liq himoya emas, balki alomatlar boshlanishini bir necha yilga kechiktirishi ('delay the clinical onset') aytilgan." }
+      ]
+    }
+  ];
+
+  const OFFLINE_MINI_DICT = {
+    "morning": { ph: "/ˈmɔːrnɪŋ/", uz: "ertalab, tong" },
+    "wake": { ph: "/weɪk/", uz: "uyg'onmoq" },
+    "fresh": { ph: "/freʃ/", uz: "toza, yangi" },
+    "breakfast": { ph: "/ˈbrekfəst/", uz: "nonushta" },
+    "usually": { ph: "/ˈjuːʒuəli/", uz: "odatda" },
+    "warm": { ph: "/wɔːrm/", uz: "iliq, issiq" },
+    "bread": { ph: "/bred/", uz: "non" },
+    "university": { ph: "/ˌjuːnɪˈvɜːrsəti/", uz: "universitet" },
+    "journey": { ph: "/ˈdʒɜːrni/", uz: "sayohat, safar" },
+    "comfortable": { ph: "/ˈkʌmftəbl/", uz: "qulay, shinam" },
+    "delicious": { ph: "/dɪˈlɪʃəs/", uz: "mazali" },
+    "traditional": { ph: "/trəˈdɪʃənl/", uz: "an'anaviy" },
+    "historic": { ph: "/hɪˈstɔːrɪk/", uz: "tarixiy" },
+    "architecture": { ph: "/ˈɑːrkɪtektʃər/", uz: "me'morchilik" },
+    "improve": { ph: "/ɪmˈpruːv/", uz: "yaxshilamoq" },
+    "however": { ph: "/haʊˈevər/", uz: "biroq, ammo" },
+    "scientists": { ph: "/ˈsaɪəntɪsts/", uz: "olimlar" },
+    "discovered": { ph: "/dɪˈskʌvərd/", uz: "kashf qildi, aniqladi" },
+    "brain": { ph: "/breɪn/", uz: "miya" },
+    "organize": { ph: "/ˈɔːrɡənaɪz/", uz: "tartibga solmoq" },
+    "concentration": { ph: "/ˌkɑːnsnˈtreɪʃn/", uz: "diqqatni jamlash" },
+    "significantly": { ph: "/sɪɡˈnɪfɪkəntli/", uz: "sezilarli darajada" },
+    "therefore": { ph: "/ˈðerfɔːr/", uz: "shuning uchun" },
+    "schedule": { ph: "/ˈskedʒuːl/", uz: "jadval, tartib" },
+    "essential": { ph: "/ɪˈsenʃl/", uz: "juda muhim, zarur" },
+    "effective": { ph: "/ɪˈfektɪv/", uz: "samarali" },
+    "decade": { ph: "/ˈdekeɪd/", uz: "o'n yillik" },
+    "advancements": { ph: "/ədˈvænsmənts/", uz: "yutuqlar, taraqqiyot" },
+    "transformed": { ph: "/trænsˈfɔːrmd/", uz: "o'zgartirdi" },
+    "employees": { ph: "/ɪmˈplɔɪiːz/", uz: "xodimlar" },
+    "remotely": { ph: "/rɪˈmoʊtli/", uz: "masofadan turib" },
+    "commuting": { ph: "/kəˈmjuːtɪŋ/", uz: "ishga qatnash" },
+    "expenses": { ph: "/ɪkˈspensɪz/", uz: "xarajatlar" },
+    "collaboration": { ph: "/kəˌlæbəˈreɪʃn/", uz: "hamkorlik" },
+    "prevent": { ph: "/prɪˈvent/", uz: "oldini olmoq" },
+    "isolation": { ph: "/ˌaɪsəˈleɪʃn/", uz: "yakkalanish, ajralib qolish" },
+    "urban": { ph: "/ˈɜːrbən/", uz: "shahar, shaharga oid" },
+    "expand": { ph: "/ɪkˈspænd/", uz: "kengaymoq" },
+    "rapidly": { ph: "/ˈræpɪdli/", uz: "tez sur'atda" },
+    "substantial": { ph: "/səbˈstænʃl/", uz: "katta, salmoqli" },
+    "emissions": { ph: "/ɪˈmɪʃnz/", uz: "chiqindilar (gazlar)" },
+    "crops": { ph: "/krɑːps/", uz: "ekinlar, hosil" },
+    "stacked": { ph: "/stækt/", uz: "ustma-ust taxlangan" },
+    "initial": { ph: "/ɪˈnɪʃl/", uz: "dastlabki" },
+    "relatively": { ph: "/ˈrelətɪvli/", uz: "nisbatan" },
+    "consume": { ph: "/kənˈsuːm/", uz: "iste'mol qilmoq, sarflamoq" },
+    "conventional": { ph: "/kənˈvenʃənl/", uz: "an'anaviy, odatiy" },
+    "agriculture": { ph: "/ˈæɡrɪkʌltʃər/", uz: "qishloq xo'jaligi" },
+    "yield": { ph: "/jiːld/", uz: "hosil bermoq, keltirmoq" },
+    "regardless": { ph: "/rɪˈɡɑːrdləs/", uz: "qat'i nazar" },
+    "assumed": { ph: "/əˈsuːmd/", uz: "taxmin qilgan" },
+    "acquiring": { ph: "/əˈkwaɪərɪŋ/", uz: "o'zlashtirish, egallash" },
+    "severely": { ph: "/sɪˈvɪrli/", uz: "jiddiy ravishda" },
+    "constrained": { ph: "/kənˈstreɪnd/", uz: "cheklangan" },
+    "rigid": { ph: "/ˈrɪdʒɪd/", uz: "qattiq, o'zgarmas" },
+    "contemporary": { ph: "/kənˈtempəreri/", uz: "zamonaviy" },
+    "demonstrate": { ph: "/ˈdemənstreɪt/", uz: "ko'rsatmoq, isbotlamoq" },
+    "remarkable": { ph: "/rɪˈmɑːrkəbl/", uz: "ajoyib, diqqatga sazovor" },
+    "lifespan": { ph: "/ˈlaɪfspæn/", uz: "umr davomiyligi" },
+    "bilingual": { ph: "/ˌbaɪˈlɪŋɡwəl/", uz: "ikki tilda so'zlashuvchi" },
+    "continuously": { ph: "/kənˈtɪnjuəsli/", uz: "doimiy ravishda" },
+    "suppress": { ph: "/səˈpres/", uz: "bostirmoq, to'xtatmoq" },
+    "interference": { ph: "/ˌɪntərˈfɪrəns/", uz: "aralashuv, xalaqit" },
+    "consequently": { ph: "/ˈkɑːnsɪkwentli/", uz: "natijada" },
+    "enhances": { ph: "/ɪnˈhænsɪz/", uz: "kuchaytiradi, oshiradi" },
+    "cognitive": { ph: "/ˈkɑːɡnətɪv/", uz: "aqliy, bilishga oid" },
+    "flexibility": { ph: "/ˌfleksəˈbɪləti/", uz: "moslashuvchanlik" },
+    "delay": { ph: "/dɪˈleɪ/", uz: "kechiktirmoq" },
+    "onset": { ph: "/ˈɑːnset/", uz: "boshlanish (kasallik/holat)" },
+    "symptoms": { ph: "/ˈsɪmptəmz/", uz: "alomatlar" }
+  };
+
+  function lookupWordOffline(rawWord) {
+    const clean = rawWord.toLowerCase().replace(/[^a-z'-]/g, "");
+    if (!clean) return null;
+    if (OFFLINE_MINI_DICT[clean]) return { word: clean, ...OFFLINE_MINI_DICT[clean] };
+    // Try simple stem (s, ed, ing)
+    const stems = [clean.replace(/s$/, ""), clean.replace(/ed$/, ""), clean.replace(/ing$/, ""), clean.replace(/ies$/, "y")];
+    for (const st of stems) {
+      if (st.length > 2 && OFFLINE_MINI_DICT[st]) return { word: clean, ...OFFLINE_MINI_DICT[st] };
+    }
+    for (const lvl of CURRICULUM) {
+      for (const v of (lvl.vocab || [])) {
+        if (v.en.toLowerCase() === clean) return { word: clean, ph: v.ph, uz: v.uz };
+      }
+    }
+    return null;
+  }
+
+  let selectedTapWord = "";
+  async function handleTapWord(rawToken, el) {
+    const clean = rawToken.replace(/[^a-zA-Z'-]/g, "");
+    if (!clean) return;
+    selectedTapWord = clean;
+    document.querySelectorAll(".tap-word").forEach(w => w.classList.remove("active-word"));
+    if (el) el.classList.add("active-word");
+    speakText(clean, 0.9);
+
+    const box = document.getElementById("tapTranslateBox");
+    if (!box) return;
+    const hit = lookupWordOffline(clean);
+    if (hit) {
+      box.innerHTML = `
+        <div class="tap-popup">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div>
+              <b style="font-size:15px; color:var(--primary-dark);">${escapeHtml(clean)}</b>
+              <span style="font-size:12px; color:var(--muted); margin-left:4px;">${escapeHtml(hit.ph || "")}</span>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-outline btn-sm" data-action="speak" data-text="${escapeHtml(clean)}" data-rate="0.85">🔊</button>
+              <button class="btn btn-accent btn-sm" data-action="save-anki" data-en="${escapeHtml(clean)}" data-ph="${escapeHtml(hit.ph || "")}" data-uz="${escapeHtml(hit.uz)}" data-ex="${escapeHtml(clean)}">➕ Anki</button>
+            </div>
+          </div>
+          <p style="margin-top:4px;">🇺🇿 Ma'nosi: <b>${escapeHtml(hit.uz)}</b></p>
+        </div>
+      `;
+      return;
+    }
+
+    // Fallback to Gemini AI if key exists, otherwise show clean prompt
+    const hasKey = Boolean(safeStore.get("gemini_api_key", "").trim());
+    if (!hasKey) {
+      box.innerHTML = `
+        <div class="tap-popup">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b>🔊 ${escapeHtml(clean)}</b>
+            <button class="btn btn-accent btn-sm" data-action="save-anki" data-en="${escapeHtml(clean)}" data-ph="" data-uz="Yangi so'z" data-ex="${escapeHtml(clean)}">➕ Anki</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">Talaffuzi eshittirildi. Istalgan so'zni avtomatik tarjima qilish uchun 🔑 API kalitini kiriting.</p>
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = `<div class="tap-popup">⏳ <b>${escapeHtml(clean)}</b> so'zi tarjima qilinmoqda...</div>`;
+    try {
+      const prompt = `Translate the English word "${clean}" into Uzbek for an English learner. Reply ONLY in JSON: {"ph":"/phonetic/","uz":"uzbek meaning","ex":"short example sentence"}`;
+      const raw = await callGemini([{ role: "user", parts: [{ text: prompt }] }]);
+      const m = raw && raw.match(/\{[\s\S]*\}/);
+      if (m) {
+        const obj = JSON.parse(m[0]);
+        box.innerHTML = `
+          <div class="tap-popup">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div>
+                <b style="font-size:15px; color:var(--primary-dark);">${escapeHtml(clean)}</b>
+                <span style="font-size:12px; color:var(--muted); margin-left:4px;">${escapeHtml(obj.ph || "")}</span>
+              </div>
+              <button class="btn btn-accent btn-sm" data-action="save-anki" data-en="${escapeHtml(clean)}" data-ph="${escapeHtml(obj.ph || "")}" data-uz="${escapeHtml(obj.uz || "")}" data-ex="${escapeHtml(obj.ex || clean)}">➕ Anki</button>
+            </div>
+            <p style="margin-top:4px;">🇺🇿 Ma'nosi: <b>${escapeHtml(obj.uz || "")}</b></p>
+            <p style="font-size:12px; color:var(--muted); margin-top:2px;">💬 <i>"${escapeHtml(obj.ex || "")}"</i></p>
+          </div>
+        `;
+      }
+    } catch (e) {
+      box.innerHTML = `<div class="tap-popup">❌ ${escapeHtml(e.message)}</div>`;
+    }
+  }
+
+  function checkReadingAnswer(qIdx, chosenOpt, correctOpt, expText) {
+    const fb = document.getElementById("readFb_" + qIdx);
+    if (!fb) return;
+    const item = READING_PASSAGES[currentLevel];
+    if (chosenOpt === correctOpt) {
+      fb.style.color = "#16a34a";
+      fb.innerHTML = `✅ To'g'ri! ${escapeHtml(expText)}`;
+      recordActivity("listen");
+    } else {
+      fb.style.color = "#dc2626";
+      fb.innerHTML = `❌ Xato. ${escapeHtml(expText)}`;
+      logMistake("IELTS Reading", item.questions[qIdx].q, item.questions[qIdx].options[correctOpt]);
+    }
+  }
+
+  function switchListenMode(mode) {
+    listenSubMode = mode;
+    document.getElementById("tabListenDict").classList.toggle("active", mode === "dictation");
+    document.getElementById("tabListenIelts").classList.toggle("active", mode === "ielts_listen");
+    document.getElementById("tabListenRead").classList.toggle("active", mode === "reading");
+    document.getElementById("tabListenPron").classList.toggle("active", mode === "pronunciation");
+    renderListenSection();
+  }
+
+  function renderListenSection() {
+    const area = document.getElementById("listenContentArea");
+    const lvl = CURRICULUM[currentLevel];
+
+    if (listenSubMode === "dictation") {
+      const sentence = lvl.dictations[dictationIndex % lvl.dictations.length];
+      area.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">DICTATION • ${(dictationIndex % lvl.dictations.length) + 1}/${lvl.dictations.length}</span>
+            <button class="btn btn-outline btn-sm" onclick="dictationIndex++; renderListenSection();">🔄 Keyingi gap</button>
+          </div>
+          <p style="margin:6px 0 10px;">1. Audio tugmasini bosib gapni diqqat bilan tinglang va eshitganingizni yozing:</p>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <button class="btn" onclick="speakCurrentDictation(0.95)">🔊 Normal (1.0x)</button>
+            <button class="btn btn-outline" onclick="speakCurrentDictation(0.68)">🐢 Sekinroq (0.7x)</button>
+          </div>
+          <textarea id="dictationUserInput" rows="3" style="width:100%;" placeholder="Eshitgan inglizcha gapingizni shu yerga yozing..."></textarea>
+          <button class="btn btn-success" style="width:100%; justify-content:center; margin-top:8px;" onclick="checkDictation()">✅ Tekshirish</button>
+          <div id="dictationResult" style="margin-top:10px;"></div>
+        </div>
+      `;
+    } else if (listenSubMode === "ielts_listen") {
+      const test = lvl.ieltsListening;
+      area.innerHTML = `
+        <div class="card">
+          <span class="badge">IELTS LISTENING GAP-FILL</span>
+          <h2>${escapeHtml(test.title)}</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+            <button class="btn" onclick="speakCurrentIeltsScript(0.92)">🔊 Audioni eshitish</button>
+            <button class="btn btn-outline" onclick="speakCurrentIeltsScript(0.70)">🐢 Sekin eshitish</button>
+            <button class="btn btn-outline btn-sm" onclick="showScriptFlag = !showScriptFlag; renderListenSection();">${showScriptFlag ? '🙈 Matnni yashirish' : '👁️ Matnni ko\'rish'}</button>
+          </div>
+          ${showScriptFlag ? `<div class="card" style="background:var(--card-sub); font-size:13px; font-style:italic;">"${escapeHtml(test.script)}"</div>` : ''}
+          ${test.questions.map((q, idx) => `
+            <div style="margin-top:10px;">
+              <p style="font-weight:600; font-size:13px;">${idx + 1}. ${escapeHtml(q.prompt)}</p>
+              <input type="text" id="ieltsGap_${idx}" placeholder="Tushib qolgan so'zni yozing..." style="width:100%; margin-top:4px;" />
+            </div>
+          `).join("")}
+          <button class="btn btn-success" style="width:100%; justify-content:center; margin-top:12px;" onclick="checkIeltsListening()">✅ Javoblarni tekshirish</button>
+          <div id="ieltsListenFeedback" style="margin-top:10px;"></div>
+        </div>
+      `;
+    } else if (listenSubMode === "reading") {
+      const rp = READING_PASSAGES[currentLevel];
+      const interactiveTokens = rp.passage.split(/(\s+)/).map(tok => {
+        if (/^\s+$/.test(tok)) return tok;
+        return `<span class="tap-word" data-action="tap-word" data-token="${escapeHtml(tok)}">${escapeHtml(tok)}</span>`;
+      }).join("");
+
+      area.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="badge">${escapeHtml(rp.badge)}</span>
+            <button class="btn btn-outline btn-sm" onclick="speakText(READING_PASSAGES[currentLevel].passage, 0.9)">🔊 Matnni tinglash</button>
+          </div>
+          <h2 style="margin-top:4px;">${escapeHtml(rp.title)}</h2>
+          <p style="font-size:11.5px; color:var(--accent); margin:4px 0 8px;">👆 Notanish so'z ustiga bosing — talaffuzi va tarjimasi chiqadi:</p>
+          <div class="card" style="background:var(--card-sub); font-size:14.5px; line-height:1.75; padding:12px;">
+            ${interactiveTokens}
+          </div>
+          <div id="tapTranslateBox"></div>
+        </div>
+        <div class="card">
+          <h3>📝 Matn yuzasidan IELTS savollar</h3>
+          ${rp.questions.map((qObj, qi) => `
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+              <p style="font-weight:600; font-size:13px; margin-bottom:6px;">${qi + 1}. ${escapeHtml(qObj.q)}</p>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${qObj.options.map((opt, oi) => `
+                  <button class="btn btn-outline btn-sm" data-action="read-ans" data-qi="${qi}" data-oi="${oi}" data-ans="${qObj.answer}" data-exp="${escapeHtml(qObj.exp)}">${escapeHtml(opt)}</button>
+                `).join("")}
+              </div>
+              <p id="readFb_${qi}" style="font-size:12.5px; font-weight:600; margin-top:5px;"></p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      const target = lvl.dictations[pronIndex % lvl.dictations.length];
+      area.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">PRONUNCIATION COACH • ${(pronIndex % lvl.dictations.length) + 1}/${lvl.dictations.length}</span>
+            <button class="btn btn-outline btn-sm" onclick="pronIndex++; renderListenSection();">🔄 Boshqa gap</button>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Avval namunani eshiting, so'ng mikrofonga bosib gapni aniq talaffuz qiling:</p>
+          <div class="card" style="background:var(--card-sub); margin-top:8px; text-align:center;">
+            <p id="pronTargetSentence" style="font-size:16px; font-weight:700; color:var(--primary-dark);">"${escapeHtml(target)}"</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="speakCurrentPronTarget()">🔊 Namuna talaffuzni eshitish</button>
+          </div>
+          <button class="btn btn-accent" id="btnPronMic" style="width:100%; justify-content:center;" onclick="startSpeechRecognition('pronunciation')">🎤 Mikrofonga o'qish</button>
+          <div id="pronResultArea" style="margin-top:10px;"></div>
+        </div>
+      `;
+    }
+  }
+
+  function speakCurrentDictation(rate) {
+    const s = CURRICULUM[currentLevel].dictations[dictationIndex % CURRICULUM[currentLevel].dictations.length];
+    speakText(s, rate);
+  }
+  function speakCurrentIeltsScript(rate) {
+    speakText(CURRICULUM[currentLevel].ieltsListening.script, rate);
+  }
+  function speakCurrentPronTarget() {
+    const s = CURRICULUM[currentLevel].dictations[pronIndex % CURRICULUM[currentLevel].dictations.length];
+    speakText(s, 0.9);
+  }
+
+  function normalizeWords(str) {
+    return str.toLowerCase().replace(/[^a-z0-9'\s]/g, "").split(/\s+/).filter(Boolean);
+  }
+
+  function checkDictation() {
+    const target = CURRICULUM[currentLevel].dictations[dictationIndex % CURRICULUM[currentLevel].dictations.length];
+    const userRaw = document.getElementById("dictationUserInput").value.trim();
+    if (!userRaw) return alert("Avval eshitgan gapingizni yozing!");
+
+    const targetWords = normalizeWords(target);
+    const userWords = normalizeWords(userRaw);
+    let matched = 0;
+    const visualTokens = targetWords.map((tw, i) => {
+      if (userWords[i] === tw) {
+        matched++;
+        return `<span style="color:#16a34a; font-weight:700;">${escapeHtml(tw)}</span>`;
+      }
+      return `<span style="color:#dc2626; font-weight:700; text-decoration:underline;">${escapeHtml(tw)}</span>`;
+    });
+
+    const pct = Math.round((matched / targetWords.length) * 100);
+    recordActivity("listen");
+    if (pct < 100) {
+      logMistake("Eshitib yozish (Dictation)", userRaw, target);
+    }
+
+    document.getElementById("dictationResult").innerHTML = `
+      <div class="card" style="background:var(--card-sub);">
+        <div style="font-size:15px; font-weight:800; color:${pct >= 80 ? '#16a34a' : '#d97706'};">
+          Aniqlik darajasi: ${pct}% (${matched} / ${targetWords.length} so'z)
+        </div>
+        <p style="margin-top:6px; font-size:13px;">Asl matn: ${visualTokens.join(" ")}</p>
+      </div>
+    `;
+  }
+
+  function checkIeltsListening() {
+    const test = CURRICULUM[currentLevel].ieltsListening;
+    let correctCount = 0;
+    const details = test.questions.map((q, idx) => {
+      const val = (document.getElementById(`ieltsGap_${idx}`).value || "").trim().toLowerCase();
+      const ok = val === q.answer || val === q.alt;
+      if (ok) correctCount++;
+      else logMistake("IELTS Listening", `${q.prompt} → ${val || "(bo'sh)"}`, q.answer);
+      return `<p style="font-size:13px; color:${ok ? '#16a34a' : '#dc2626'}; margin-top:4px;">
+        ${idx + 1}-savol: ${ok ? '✅ To\'g\'ri!' : `❌ Xato. To'g'ri javob: <b>${escapeHtml(q.answer)}</b>`}
+      </p>`;
+    }).join("");
+
+    recordActivity("listen");
+    document.getElementById("ieltsListenFeedback").innerHTML = `
+      <div class="card" style="background:var(--card-sub);">
+        <b>Natija: ${correctCount} / ${test.questions.length}</b>
+        ${details}
+      </div>
+    `;
+  }
+
+  function evaluatePronunciationTranscript(transcript) {
+    const target = CURRICULUM[currentLevel].dictations[pronIndex % CURRICULUM[currentLevel].dictations.length];
+    const targetWords = normalizeWords(target);
+    const spokenSet = new Set(normalizeWords(transcript));
+    let matched = 0;
+    const wordBadges = targetWords.map(w => {
+      if (spokenSet.has(w)) {
+        matched++;
+        return `<span style="background:#dcfce7; color:#166534; padding:2px 6px; border-radius:6px; font-weight:700;">${escapeHtml(w)}</span>`;
+      }
+      return `<span style="background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:6px; font-weight:700;">${escapeHtml(w)}</span>`;
+    });
+
+    const score = Math.round((matched / targetWords.length) * 100);
+    recordActivity("listen");
+    const box = document.getElementById("pronResultArea");
+    if (box) {
+      box.innerHTML = `
+        <div class="card" style="background:var(--card-sub);">
+          <div style="font-size:16px; font-weight:800; color:${score >= 80 ? '#16a34a' : '#d97706'};">
+            🎯 Talaffuz aniqligi: ${score}%
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Siz aytgan matn: <i>"${escapeHtml(transcript)}"</i></p>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">${wordBadges.join("")}</div>
+        </div>
+      `;
+    }
+  }
+
+  // ==================== TAB 3: AI CHAT + ROLEPLAY ====================
+  function selectRoleplay(key, chipEl) {
+    currentRoleplay = key;
+    document.querySelectorAll(".rp-chip").forEach(c => c.classList.remove("active"));
+    if (chipEl) chipEl.classList.add("active");
+    const rp = ROLEPLAYS[key];
+    document.getElementById("roleplayDescText").innerHTML = rp.desc;
+    addAiMessage(`🎭 [${rp.label}]\n${rp.opening}`);
+  }
+
+  function startChatVoiceInput() {
+    startSpeechRecognition("chat");
+  }
+
+  function extractEnglishForSpeech(fullText) {
+    const match = fullText.search(/(?:✏️|📚|Tuzatish:|Yangi lug'at:)/i);
+    let englishPart = match > 0 ? fullText.slice(0, match) : fullText;
+    return englishPart.replace(/[^\w\s.,?!'"-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function addAiMessage(text, shouldScroll = true) {
+    const box = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg ai";
+    const span = document.createElement("div");
+    span.textContent = text;
+    div.appendChild(span);
+
+    const englishSpeech = extractEnglishForSpeech(text);
+    if (englishSpeech) {
+      const btn = document.createElement("button");
+      btn.className = "btn btn-outline btn-sm";
+      btn.style.marginTop = "8px";
+      btn.textContent = "🔊 O'qib berish";
+      btn.onclick = () => speakText(englishSpeech, 0.92);
+      div.appendChild(btn);
+    }
+    box.appendChild(div);
+    if (shouldScroll) document.getElementById("mainScroll").scrollTop = 999999;
+  }
+
+  function addUserMessage(text, shouldScroll = true) {
+    const box = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg user";
+    div.textContent = text;
+    box.appendChild(div);
+    if (shouldScroll) document.getElementById("mainScroll").scrollTop = 999999;
+  }
+
+  function clearChatHistory() {
+    chatHistory = [];
+    safeStore.set("tutor_chat_history", "[]");
+    document.getElementById("chatBox").innerHTML = "";
+    addAiMessage(ROLEPLAYS[currentRoleplay].opening);
+  }
+
+  function offlineTutorReply(userText) {
+    const lower = userText.toLowerCase();
+    const corrections = [];
+    if (/\bi am go\b/.test(lower)) corrections.push("«I am go» emas, «I go» (odatda) yoki «I am going» (hozir) deyiladi.");
+    if (/\b(she|he|it) study\b/.test(lower)) corrections.push("Present Simple zamonida He/She/It bilan fe'lga -s qo'shiladi: «She studies».");
+    if (/\bi have \d+ years\b/.test(lower)) corrections.push("Yoshni aytishda «have» emas, «to be» ishlatiladi: «I am ... years old».");
+    if (/\byesterday i go\b/.test(lower)) corrections.push("Kecha (yesterday) uchun «go» fe'lining o'tgan zamoni «went» ishlatiladi.");
+    if (/\bi didn't went\b/.test(lower)) corrections.push("«Didn't» dan keyin fe'lning 1-shakli keladi: «I didn't go».");
+
+    if (corrections.length > 0) {
+      logMistake("AI Suhbat", userText, corrections.join(" "));
+    }
+
+    const rpReplies = {
+      airport: "Thank you! Your boarding pass is ready for Gate B12. Do you have any luggage to check in today?",
+      interview: "That sounds great! What would you say is your biggest professional strength, and why do you want to join our company?",
+      doctor: "I understand. Have you had a fever or headache as well? Let me check your temperature and prescribe some rest.",
+      ielts_examiner: "Thank you. Now let's move on: What do you enjoy doing in your free time, and has that changed since you were a child?",
+      tutor: [
+        "Great start! Can you tell me: What is your name, and where are you from?",
+        "Good job! What do you do every day? Try writing 2 sentences in Present Simple.",
+        "Nice! What did you do yesterday? Remember to use Past Simple (went, saw, studied).",
+        "Well done! If you achieve your target IELTS score, what will you do next?",
+        "Impressive! In your opinion, is technology more beneficial or detrimental to students?",
+        "Excellent! Let's practice IELTS Speaking Part 3: How has education changed in your country over the past decade?"
+      ][currentLevel]
+    };
+
+    let reply = rpReplies[currentRoleplay] || rpReplies.tutor;
+    if (corrections.length > 0) {
+      reply += "\n\n✏️ Tuzatish:\n" + corrections.join("\n");
+    }
+    reply += "\n\n📚 Yangi lug'at:\n• Boarding pass — samolyotga chiqish taloni\n• Beneficial — foydali";
+    return reply;
+  }
+
+  function translateApiError(status, rawMsg) {
+    if (status === 400) return "API kalit noto'g'ri kiritilgan. aistudio.google.com saytidan olingan kalitni tekshiring.";
+    if (status === 403) return "Ushbu API kalit uchun ruxsat cheklangan.";
+    if (status === 429) return "Bepul so'rovlar limiti vaqtincha to'ldi. 30 soniya kutib qayta urinib ko'ring.";
+    return rawMsg || "Server bilan bog'lanishda xatolik (" + status + ")";
+  }
+
+  async function callGemini(contentsArray, systemInstruction = "") {
+    const key = safeStore.get("gemini_api_key", "").trim();
+    if (!key) return null;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    try {
+      const payload = { contents: contentsArray };
+      if (systemInstruction) {
+        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      }
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(translateApiError(res.status, data.error?.message));
+      return data.candidates[0].content.parts[0].text.trim();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function sendChat() {
+    if (isBusy) return;
+    const input = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("btnSendChat");
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = "";
+    addUserMessage(text);
+    recordActivity("chat");
+    chatHistory.push({ role: "user", parts: [{ text }] });
+    if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+    safeStore.set("tutor_chat_history", JSON.stringify(chatHistory));
+
+    const lvl = CURRICULUM[currentLevel].name;
+    const rpPrompt = ROLEPLAYS[currentRoleplay].sysPrompt;
+    const sysInst = `${rpPrompt}
+Current Student Level: ${lvl}.
+1. Respond in clear, natural English matching ${lvl} difficulty, and ask 1 engaging follow-up question.
+2. If the user made grammar/spelling mistakes, add '✏️ Tuzatish:' with a brief explanation in Uzbek.
+3. Add '📚 Yangi lug'at:' with 2-3 useful words from your reply + Uzbek translations.`;
+
+    isBusy = true;
+    sendBtn.disabled = true;
+    sendBtn.innerText = "...";
+    try {
+      const aiReply = await callGemini(chatHistory, sysInst);
+      const finalReply = aiReply !== null ? aiReply : offlineTutorReply(text);
+      if (aiReply && aiReply.includes("✏️ Tuzatish:")) {
+        const corrPart = aiReply.split("✏️ Tuzatish:")[1].split("📚")[0].trim();
+        logMistake("AI Suhbat", text, corrPart);
+      }
+      chatHistory.push({ role: "model", parts: [{ text: finalReply }] });
+      if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+      safeStore.set("tutor_chat_history", JSON.stringify(chatHistory));
+      addAiMessage(finalReply);
+    } catch (e) {
+      addAiMessage("⚠️ " + (e.name === "AbortError" ? "Internet juda sekin, qayta urinib ko'ring." : e.message));
+    } finally {
+      isBusy = false;
+      sendBtn.disabled = false;
+      sendBtn.innerText = "Yuborish";
+    }
+  }
+
+  // ==================== TAB 4: VOCABULARY + ANKI SRS + MATCHING GAME ====================
+  function isWordDueForReview(enWord) {
+    const entry = srsData[enWord];
+    if (!entry) return true; // Never studied -> due now
+    return Date.now() >= entry.nextReview;
+  }
+
+  function getWordSrsLabel(enWord) {
+    const entry = srsData[enWord];
+    if (!entry) return "🆕 Yangi so'z";
+    if (Date.now() >= entry.nextReview) return "⏰ Bugun takrorlash kerak";
+    const daysLeft = Math.max(1, Math.ceil((entry.nextReview - Date.now()) / 86400000));
+    return `✅ ${daysLeft} kundan keyin takrorlanadi`;
+  }
+
+  function scheduleWordSrs(enWord, remembered) {
+    const prev = srsData[enWord] || { reps: 0, intervalDays: 0, nextReview: 0 };
+    if (!remembered) {
+      srsData[enWord] = { reps: 0, intervalDays: 0, nextReview: Date.now() };
+    } else {
+      const intervals = [1, 3, 7, 14, 30];
+      const nextDays = intervals[Math.min(prev.reps, intervals.length - 1)];
+      srsData[enWord] = {
+        reps: prev.reps + 1,
+        intervalDays: nextDays,
+        nextReview: Date.now() + nextDays * 86400000
+      };
+    }
+    safeStore.set("tutor_srs_data", JSON.stringify(srsData));
+  }
+
+  const IDIOMS_AND_PHRASALS = [
+    { cat: "speaking", en: "A double-edged sword", ph: "Idiom • Band 7.5+", uz: "Ham foydali, ham zararli narsa (ikki uchi o'tkir qilich)", ex: "Social media is a double-edged sword for young learners." },
+    { cat: "speaking", en: "Once in a blue moon", ph: "Idiom • Band 7.0+", uz: "Juda kamdan-kam hollarda", ex: "Because of my busy schedule, I eat fast food once in a blue moon." },
+    { cat: "speaking", en: "Go the extra mile", ph: "Idiom • Band 7.5+", uz: "Keragidan ham ortiq harakat qilmoq", ex: "Good teachers always go the extra mile to help their students." },
+    { cat: "speaking", en: "Broaden one's horizons", ph: "Idiom • Band 7.5+", uz: "Dunyoqarashini kengaytirmoq", ex: "Traveling abroad helps young people broaden their horizons." },
+    { cat: "speaking", en: "A blessing in disguise", ph: "Idiom • Band 8.0", uz: "Avvaliga yomon ko'ringan, lekin aslida foydali ish", ex: "Failing that first interview was a blessing in disguise because I found a better job." },
+    { cat: "speaking", en: "Hit the nail on the head", ph: "Idiom • Band 7.5+", uz: "Gapning naq o'zini topib aytmoq", ex: "You hit the nail on the head when you mentioned time management." },
+    { cat: "speaking", en: "Over the moon", ph: "Idiom • Band 7.0+", uz: "Boshi osmonga yetmoq, nihoyatda xursand bo'lmoq", ex: "I was over the moon when I received my IELTS 8.0 score." },
+    { cat: "speaking", en: "Burn the midnight oil", ph: "Idiom • Band 7.5+", uz: "Yarim tungacha o'tirib o'qimoq / ishlamoq", ex: "Many candidates burn the midnight oil before university exams." },
+    { cat: "academic", en: "Bring about", ph: "Phrasal Verb • Writing Task 2", uz: "Sabab bo'lmoq, keltirib chiqarmoq", ex: "Technological innovation has brought about major changes in healthcare." },
+    { cat: "academic", en: "Account for", ph: "Phrasal Verb • Writing Task 1", uz: "Ulushini tashkil qilmoq / izohlamoq", ex: "Renewable energy accounted for 35% of total electricity generation." },
+    { cat: "academic", en: "Carry out", ph: "Phrasal Verb • Academic", uz: "O'tkazmoq, amalga oshirmoq (tadqiqot)", ex: "Scientists carried out an extensive survey on urban air quality." },
+    { cat: "academic", en: "Result in", ph: "Phrasal Verb • Cause & Effect", uz: "Natijasiga olib kelmoq", ex: "Poor urban planning often results in severe traffic congestion." },
+    { cat: "academic", en: "Put forward", ph: "Phrasal Verb • Essay", uz: "Taklif yoki g'oyani ilgari surmoq", ex: "Several economists have put forward practical solutions to inflation." },
+    { cat: "academic", en: "Phase out", ph: "Phrasal Verb • Environment", uz: "Bosqichma-bosqich bekor qilmoq / to'xtatmoq", ex: "Many countries plan to phase out petrol cars by 2035." },
+    { cat: "academic", en: "Stem from", ph: "Phrasal Verb • Band 8.0", uz: "Kelib chiqmoq, ildiz otmoq", ex: "Many health problems stem from a sedentary lifestyle." },
+    { cat: "daily", en: "Figure out", ph: "Phrasal Verb • Kundalik", uz: "Tushunib yetmoq, yechimini topmoq", ex: "It took me ten minutes to figure out how the new app works." },
+    { cat: "daily", en: "Look forward to", ph: "Phrasal Verb • Kundalik", uz: "Intizorlik bilan kutmoq (+ V-ing)", ex: "I look forward to hearing from you soon." },
+    { cat: "daily", en: "Keep up with", ph: "Phrasal Verb • Kundalik", uz: "Orqada qolmaslik, tenglashib yurmoq", ex: "It is important to keep up with modern technology." },
+    { cat: "daily", en: "Run out of", ph: "Phrasal Verb • Kundalik", uz: "Tugab qolmoq (vaqt, pul, zaxira)", ex: "Make sure you do not run out of time during IELTS Writing." },
+    { cat: "daily", en: "Make up one's mind", ph: "Idiom • Kundalik", uz: "Bir qarorga kelmoq", ex: "Have you made up your mind about which university to apply to?" },
+    { cat: "daily", en: "Give up", ph: "Phrasal Verb • Kundalik", uz: "Taslim bo'lmoq, tashlab qo'ymoq", ex: "Never give up when learning a foreign language!" }
+  ];
+
+  let idiomCatFilter = "all";
+  let idiomQuizIdx = 0;
+  let idiomQuizMode = false;
+
+  function renderIdiomsSection() {
+    const area = document.getElementById("idiomsArea");
+    const filtered = idiomCatFilter === "all"
+      ? IDIOMS_AND_PHRASALS
+      : IDIOMS_AND_PHRASALS.filter(x => x.cat === idiomCatFilter);
+
+    if (idiomQuizMode) {
+      const qItem = IDIOMS_AND_PHRASALS[idiomQuizIdx % IDIOMS_AND_PHRASALS.length];
+      const distractors = IDIOMS_AND_PHRASALS.filter(x => x.en !== qItem.en).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const opts = [qItem, ...distractors].sort(() => 0.5 - Math.random());
+
+      area.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">IDIOMS MINI-TEST</span>
+            <button class="btn btn-outline btn-sm" onclick="idiomQuizMode = false; renderIdiomsSection();">📋 Ro'yxatga qaytish</button>
+          </div>
+          <p style="font-size:13px; margin:8px 0;">Quyidagi ma'noga mos inglizcha iborani tanlang:</p>
+          <div class="card" style="background:var(--card-sub); font-weight:700; color:var(--primary-dark);">
+            🇺🇿 "${escapeHtml(qItem.uz)}"
+          </div>
+          ${opts.map(opt => `
+            <button class="quiz-opt" data-action="idiom-quiz" data-correct="${opt.en === qItem.en ? '1' : '0'}" data-en="${escapeHtml(qItem.en)}" data-uz="${escapeHtml(qItem.uz)}">${escapeHtml(opt.en)}</button>
+          `).join("")}
+          <p id="idiomQuizFb" style="font-size:13px; font-weight:600; margin-top:8px;"></p>
+          <button class="btn btn-accent btn-sm" style="margin-top:8px;" onclick="idiomQuizIdx++; renderIdiomsSection();">➡️ Keyingi savol</button>
+        </div>
+      `;
+      return;
+    }
+
+    area.innerHTML = `
+      <div class="card" style="padding:10px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:12.5px; font-weight:700; color:var(--primary-dark);">🔥 IELTS Band 7.5+ Iboralar (${filtered.length} ta)</span>
+          <button class="btn btn-accent btn-sm" onclick="idiomQuizMode = true; renderIdiomsSection();">🎯 Mini-Test</button>
+        </div>
+        <div class="cat-bar">
+          <div class="lvl-chip ${idiomCatFilter === 'all' ? 'active' : ''}" onclick="idiomCatFilter='all'; renderIdiomsSection();">Barchasi</div>
+          <div class="lvl-chip ${idiomCatFilter === 'speaking' ? 'active' : ''}" onclick="idiomCatFilter='speaking'; renderIdiomsSection();">🎤 Speaking Idioms</div>
+          <div class="lvl-chip ${idiomCatFilter === 'academic' ? 'active' : ''}" onclick="idiomCatFilter='academic'; renderIdiomsSection();">✍️ Writing Phrasals</div>
+          <div class="lvl-chip ${idiomCatFilter === 'daily' ? 'active' : ''}" onclick="idiomCatFilter='daily'; renderIdiomsSection();">💬 Kundalik</div>
+        </div>
+      </div>
+      ${filtered.map(item => `
+        <div class="card" style="padding:11px; border-left:4px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+            <div>
+              <b style="font-size:15px; color:var(--primary-dark);">${escapeHtml(item.en)}</b>
+              <div style="font-size:11px; color:var(--accent); font-weight:600;">${escapeHtml(item.ph)}</div>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-outline btn-sm" data-action="speak" data-text="${escapeHtml(item.en)}" data-rate="0.9">🔊</button>
+              <button class="btn btn-outline btn-sm" data-action="save-anki" data-en="${escapeHtml(item.en)}" data-ph="${escapeHtml(item.ph)}" data-uz="${escapeHtml(item.uz)}" data-ex="${escapeHtml(item.ex)}">➕ Anki</button>
+            </div>
+          </div>
+          <p style="margin-top:5px;">🇺🇿 <b>${escapeHtml(item.uz)}</b></p>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:3px;">💬 <i>"${escapeHtml(item.ex)}"</i></p>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  function checkIdiomQuiz(btn, isCorrect, correctEn, uzMeaning) {
+    const fb = document.getElementById("idiomQuizFb");
+    if (isCorrect) {
+      btn.classList.add("correct");
+      fb.style.color = "#16a34a";
+      fb.innerText = "✅ Barakalla! To'g'ri topdingiz!";
+      speakText(correctEn, 0.92);
+      recordActivity("vocab");
+    } else {
+      btn.classList.add("wrong");
+      fb.style.color = "#dc2626";
+      fb.innerText = `❌ Xato. To'g'ri javob: ${correctEn}`;
+      logMistake("Idioms testi", uzMeaning, correctEn);
+    }
+  }
+
+  function switchVocabView(mode) {
+    vocabViewMode = mode;
+    document.getElementById("tabVocabList").classList.toggle("active", mode === "list");
+    document.getElementById("tabVocabCards").classList.toggle("active", mode === "cards");
+    document.getElementById("tabVocabMatch").classList.toggle("active", mode === "match");
+    document.getElementById("tabVocabIdioms").classList.toggle("active", mode === "idioms");
+
+    document.getElementById("vocabList").style.display = mode === "list" ? "block" : "none";
+    document.getElementById("flashcardArea").style.display = mode === "cards" ? "block" : "none";
+    document.getElementById("matchGameArea").style.display = mode === "match" ? "block" : "none";
+    document.getElementById("idiomsArea").style.display = mode === "idioms" ? "block" : "none";
+
+    if (mode === "cards") renderFlashcard();
+    if (mode === "match") initMatchingGame();
+    if (mode === "idioms") renderIdiomsSection();
+  }
+
+  function renderVocab(list) {
+    displayedVocab = list;
+    fcIndex = 0;
+    fcFlipped = false;
+    document.getElementById("vocabList").innerHTML = list.map((item, idx) => {
+      const due = isWordDueForReview(item.en);
+      const srsText = getWordSrsLabel(item.en);
+      return `
+      <div class="card" style="padding:11px; border-left: 4px solid ${due ? '#d97706' : '#16a34a'};">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <b style="font-size:15.5px; color:var(--primary-dark);">${escapeHtml(item.en)}</b>
+            <span style="font-size:12px; color:var(--muted); margin-left:6px;">${escapeHtml(item.ph || "")}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="speakVocabItem(${idx})">🔊 Eshitish</button>
+        </div>
+        <p style="margin-top:5px;">🇺🇿 <b>${escapeHtml(item.uz)}</b></p>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:3px;">💬 <i>"${escapeHtml(item.ex || "")}"</i></p>
+        <div style="font-size:11px; font-weight:700; color:${due ? '#d97706' : '#16a34a'}; margin-top:5px;">${srsText}</div>
+      </div>
+    `}).join("");
+    if (vocabViewMode === "cards") renderFlashcard();
+    if (vocabViewMode === "match") initMatchingGame();
+  }
+
+  function renderFlashcard() {
+    const area = document.getElementById("flashcardArea");
+    const dueWords = displayedVocab.filter(v => isWordDueForReview(v.en));
+    const activeDeck = fcOnlyDue ? dueWords : displayedVocab;
+
+    if (!activeDeck || activeDeck.length === 0) {
+      area.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <p style="font-weight:700; color:#16a34a;">🎉 Bugungi barcha takrorlash so'zlari tugadi!</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="fcOnlyDue = false; renderFlashcard();">Barcha so'zlarni ko'rish</button>
+        </div>
+      `;
+      return;
+    }
+
+    const item = activeDeck[fcIndex % activeDeck.length];
+    const srsStatus = getWordSrsLabel(item.en);
+
+    const frontHtml = `
+      <div style="font-size:23px; font-weight:800; color:var(--primary-dark); margin-bottom:5px;">${escapeHtml(item.en)}</div>
+      <div style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">${escapeHtml(item.ph || "")}</div>
+      <button class="btn btn-outline btn-sm" data-action="speak" data-stop="1" data-text="${escapeHtml(item.en)}" data-rate="0.9">🔊 Talaffuzni eshitish</button>
+      <div style="font-size:12px; color:var(--accent); margin-top:12px; font-weight:600;">👆 Tarjimasini ko'rish uchun kartochkani bosing</div>
+    `;
+
+    const backHtml = `
+      <div style="font-size:11.5px; font-weight:700; color:var(--accent); margin-bottom:4px;">O'ZBEKCHA MA'NOSI:</div>
+      <div style="font-size:20px; font-weight:800; color:var(--text); margin-bottom:10px;">🇺🇿 ${escapeHtml(item.uz)}</div>
+      <div style="font-size:13px; color:var(--muted); background:var(--card-sub); padding:8px 12px; border-radius:8px; border:1px solid var(--border);">
+        💬 <i>"${escapeHtml(item.ex || "")}"</i>
+      </div>
+    `;
+
+    area.innerHTML = `
+      <div class="card" style="padding:9px 12px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+        <span>🧠 Bugun takrorlash: <b>${dueWords.length} ta</b></span>
+        <button class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11px;" onclick="fcOnlyDue = !fcOnlyDue; fcIndex = 0; renderFlashcard();">
+          ${fcOnlyDue ? '📋 Barchasi' : '⏰ Faqat bugungi'}
+        </button>
+      </div>
+      <div class="flashcard-box ${fcFlipped ? 'flipped' : ''}" onclick="flipFlashcard()">
+        <span class="fc-count">${(fcIndex % activeDeck.length) + 1} / ${activeDeck.length}</span>
+        <span class="fc-hint">${escapeHtml(srsStatus)}</span>
+        ${fcFlipped ? backHtml : frontHtml}
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-warning" onclick="rateFlashcard(false)">🔁 Qiyin (Bugun yana)</button>
+        <button class="btn btn-success" onclick="rateFlashcard(true)">✅ Yodladim (Keyingi kun)</button>
+      </div>
+    `;
+  }
+
+  function flipFlashcard() {
+    fcFlipped = !fcFlipped;
+    renderFlashcard();
+  }
+
+  function rateFlashcard(remembered) {
+    const dueWords = displayedVocab.filter(v => isWordDueForReview(v.en));
+    const activeDeck = fcOnlyDue ? dueWords : displayedVocab;
+    const item = activeDeck[fcIndex % activeDeck.length];
+    if (item) {
+      scheduleWordSrs(item.en, remembered);
+      if (remembered) recordActivity("vocab");
+    }
+    fcIndex = (fcIndex + 1) % Math.max(1, activeDeck.length);
+    fcFlipped = false;
+    renderVocab(displayedVocab);
+  }
+
+  // Matching Pairs Mini-Game
+  function initMatchingGame() {
+    const sample = displayedVocab.slice(0, 5);
+    matchLeft = sample.map((item, idx) => ({ id: idx, text: item.en }));
+    matchRight = sample.map((item, idx) => ({ id: idx, text: item.uz }));
+    for (let i = matchRight.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [matchRight[i], matchRight[j]] = [matchRight[j], matchRight[i]];
+    }
+    selectedLeftIdx = null;
+    selectedRightIdx = null;
+    matchedPairs = new Set();
+    renderMatchingGame();
+  }
+
+  function renderMatchingGame() {
+    const area = document.getElementById("matchGameArea");
+    const isFinished = matchedPairs.size === matchLeft.length && matchLeft.length > 0;
+
+    area.innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>🎮 Juftini top (So'z va Tarjima)</h3>
+          <button class="btn btn-outline btn-sm" onclick="initMatchingGame()">🔄 Yangilash</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Chap tomondan inglizcha so'zni, o'ng tomondan uning o'zbekcha tarjimasini tanlang:</p>
+        ${isFinished ? `
+          <div style="text-align:center; padding:18px 8px;">
+            <p style="font-size:16px; font-weight:800; color:#16a34a;">🎉 Barakalla! Barcha juftliklar topildi!</p>
+            <button class="btn btn-accent" style="margin-top:10px;" onclick="initMatchingGame()">Yana o'ynash</button>
+          </div>
+        ` : `
+          <div class="match-grid">
+            <div class="match-col">
+              ${matchLeft.map((item, idx) => `
+                <div class="match-item ${matchedPairs.has(item.id) ? 'matched' : ''} ${selectedLeftIdx === idx ? 'selected' : ''}"
+                     onclick="selectMatchLeft(${idx})">${escapeHtml(item.text)}</div>
+              `).join("")}
+            </div>
+            <div class="match-col">
+              ${matchRight.map((item, idx) => `
+                <div class="match-item ${matchedPairs.has(item.id) ? 'matched' : ''} ${selectedRightIdx === idx ? 'selected' : ''}"
+                     onclick="selectMatchRight(${idx})">${escapeHtml(item.text)}</div>
+              `).join("")}
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function selectMatchLeft(idx) {
+    selectedLeftIdx = idx;
+    speakText(matchLeft[idx].text, 0.92);
+    checkMatchPair();
+  }
+  function selectMatchRight(idx) {
+    selectedRightIdx = idx;
+    checkMatchPair();
+  }
+  function checkMatchPair() {
+    if (selectedLeftIdx !== null && selectedRightIdx !== null) {
+      const leftItem = matchLeft[selectedLeftIdx];
+      const rightItem = matchRight[selectedRightIdx];
+      if (leftItem.id === rightItem.id) {
+        matchedPairs.add(leftItem.id);
+        recordActivity("vocab");
+      }
+      selectedLeftIdx = null;
+      selectedRightIdx = null;
+    }
+    renderMatchingGame();
+  }
+
+  function speakVocabItem(idx) {
+    const item = displayedVocab[idx];
+    if (item && item.en) speakText(item.en, 0.92);
+  }
+
+  async function generateAiVocab() {
+    if (isBusy) return;
+    const topic = document.getElementById("vocabTopicInput").value.trim();
+    if (!topic) return alert("Mavzu kiriting!");
+    const btn = document.getElementById("btnGenVocab");
+    const lvl = CURRICULUM[currentLevel].name;
+
+    isBusy = true;
+    btn.disabled = true;
+    document.getElementById("vocabList").innerHTML = `<div class="card">⏳ "${escapeHtml(topic)}" mavzusida (${escapeHtml(lvl)}) lug'at tuzilmoqda...</div>`;
+
+    const prompt = `Generate 6 practical English vocabulary words for topic "${topic}" suitable for ${lvl} Uzbek learner.
+Return ONLY a valid JSON array: [{"en":"...","ph":"/.../","uz":"...","ex":"..."}] with no extra text.`;
+
+    try {
+      const raw = await callGemini([{ role: "user", parts: [{ text: prompt }] }]);
+      if (raw === null) {
+        const fallback = CURRICULUM[currentLevel].vocab.map(v => ({ ...v, uz: v.uz + " (" + topic + ")" }));
+        renderVocab(fallback);
+        return;
+      }
+      const jsonMatch = raw.match(/\[[\s\S]*\]/);
+      if (!jsonMatch) throw new Error("AI javob formati noto'g'ri keldi, qayta urinib ko'ring.");
+      const arr = JSON.parse(jsonMatch[0]);
+      renderVocab(arr);
+    } catch (e) {
+      document.getElementById("vocabList").innerHTML = `<div class="card">❌ ${escapeHtml(e.message)}</div>`;
+    } finally {
+      isBusy = false;
+      btn.disabled = false;
+    }
+  }
+
+  // ==================== TAB 5: IELTS SIMULATOR & AI VISION ====================
+  let visionBase64Data = "";
+  let visionMimeType = "image/jpeg";
+
+  function switchIeltsSubMode(mode) {
+    document.getElementById("tabIeltsEssay").classList.toggle("active", mode === "essay");
+    document.getElementById("tabIeltsVision").classList.toggle("active", mode === "vision");
+    document.getElementById("ieltsEssayArea").style.display = mode === "essay" ? "block" : "none";
+    document.getElementById("ieltsVisionArea").style.display = mode === "vision" ? "block" : "none";
+  }
+
+  function handleVisionImageSelect(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1280;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        visionBase64Data = compressedDataUrl.split(",")[1] || "";
+        visionMimeType = "image/jpeg";
+
+        const prevImg = document.getElementById("visionPreviewImg");
+        prevImg.src = compressedDataUrl;
+        document.getElementById("visionPreviewWrap").style.display = "block";
+        document.getElementById("visionImgMeta").innerText = `Tayyor: ${w}×${h} px (${Math.round(visionBase64Data.length * 0.75 / 1024)} KB)`;
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function copyVisionResult() {
+    const el = document.getElementById("visionResultText");
+    if (!el) return;
+    navigator.clipboard?.writeText(el.innerText).then(() => alert("Natija nusxalandi!"));
+  }
+
+  async function analyzeVisionImage() {
+    if (isBusy) return;
+    if (!visionBase64Data) return alert("Avval rasm tanlang yoki kamera orqali suratga oling!");
+
+    const key = safeStore.get("gemini_api_key", "").trim();
+    const box = document.getElementById("visionResultBox");
+    if (!key) {
+      box.innerHTML = `<div class="card">🔑 <b>AI Vision</b> rasmdagi matnni o'qish va testlarni yechish uchun bepul Google Gemini API kalitini talab qiladi. Yuqori o'ng burchakdagi <b>🔑 API</b> tugmasini bosib kalitingizni kiriting.</div>`;
+      return;
+    }
+
+    const taskType = document.getElementById("visionTaskSelect").value;
+    const extraNote = document.getElementById("visionExtraNote").value.trim();
+    const btn = document.getElementById("btnRunVision");
+
+    let taskInstruction = "Extract all English text from this image, translate it accurately into Uzbek, and list 5 key vocabulary words with Uzbek meanings.";
+    if (taskType === "solve") {
+      taskInstruction = "Read the English exercise or multiple-choice test in this image. Solve each question step-by-step, state the correct answer clearly, and explain the grammar/vocabulary rule in Uzbek.";
+    } else if (taskType === "grade_essay") {
+      taskInstruction = "Transcribe the handwritten or printed English essay/response in this image. Grade it as an official IELTS Examiner (Band 0-9), explain mistakes in Uzbek, and provide a Band 8.0+ improved version.";
+    }
+    if (extraNote) taskInstruction += `
+User's specific request: ${extraNote}`;
+
+    isBusy = true;
+    btn.disabled = true;
+    box.innerHTML = `<div class="card">⏳ AI Vision rasmni o'qimoqda va tahlil qilmoqda...</div>`;
+
+    try {
+      const contents = [{
+        role: "user",
+        parts: [
+          { text: taskInstruction },
+          { inlineData: { mimeType: visionMimeType, data: visionBase64Data } }
+        ]
+      }];
+      const res = await callGemini(contents);
+      box.innerHTML = `<div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="badge">AI VISION NATIJASI</span>
+          <button class="btn btn-outline btn-sm" onclick="copyVisionResult()">📋 Nusxalash</button>
+        </div>
+        <div id="visionResultText" style="white-space:pre-wrap; font-size:13.5px; line-height:1.55;">${escapeHtml(res)}</div>
+      </div>`;
+    } catch (e) {
+      box.innerHTML = `<div class="card">❌ ${escapeHtml(e.message)}</div>`;
+    } finally {
+      isBusy = false;
+      btn.disabled = false;
+    }
+  }
+
+  function setIeltsPrompt(q) {
+    document.getElementById("ieltsQuestionBox").innerText = "Savol: " + q;
+  }
+
+  function updateWordCount() {
+    const txt = document.getElementById("ieltsAnswerInput").value.trim();
+    const count = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+    document.getElementById("wordCountLabel").innerText = `So'zlar soni: ${count} ta`;
+  }
+
+  function copyIeltsResult() {
+    const el = document.getElementById("ieltsResultText");
+    if (!el) return;
+    navigator.clipboard?.writeText(el.innerText).then(() => alert("Natija nusxalandi!"));
+  }
+
+  async function evaluateIelts() {
+    if (isBusy) return;
+    const q = document.getElementById("ieltsQuestionBox").innerText;
+    const ans = document.getElementById("ieltsAnswerInput").value.trim();
+    if (!ans) return alert("Javobingizni yozing!");
+
+    const btn = document.getElementById("btnEvalIelts");
+    const box = document.getElementById("ieltsResultBox");
+    const wordCount = ans.split(/\s+/).filter(Boolean).length;
+
+    isBusy = true;
+    btn.disabled = true;
+    box.innerHTML = `<div class="card">⏳ IELTS eksperti javobingizni (${wordCount} so'z) tekshirmoqda...</div>`;
+
+    const prompt = `Act as an official IELTS Examiner for an Uzbek candidate.
+Question: ${q}
+Candidate Response (${wordCount} words): ${ans}
+Provide:
+1. Estimated IELTS Band Score (0.0 to 9.0) with breakdown (Task Response, Coherence, Lexical Resource, Grammar).
+2. Specific grammar & vocabulary corrections explained clearly in Uzbek.
+3. A Band 8.0+ model rewrite of their answer.`;
+
+    try {
+      const res = await callGemini([{ role: "user", parts: [{ text: prompt }] }]);
+      if (res === null) {
+        const est = wordCount >= 220 ? "6.5 – 7.0" : wordCount >= 80 ? "5.5 – 6.0" : "4.5 – 5.0";
+        box.innerHTML = `<div class="card" style="white-space:pre-wrap;">📊 Dastlabki Offline Tahlil:
+• Yozilgan so'zlar soni: ${wordCount} ta
+• Taxminiy hajm bahosi: Band ${est}
+
+💡 To'liq grammatika, lug'at va Band 8.0+ qayta yozilgan namunani olish uchun yuqoridan bepul Google Gemini API kalitini kiriting.</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="card">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+          <button class="btn btn-outline btn-sm" onclick="copyIeltsResult()">📋 Nusxalash</button>
+        </div>
+        <div id="ieltsResultText" style="white-space:pre-wrap; font-size:13.5px; line-height:1.55;">${escapeHtml(res)}</div>
+      </div>`;
+    } catch (e) {
+      box.innerHTML = `<div class="card">❌ ${escapeHtml(e.message)}</div>`;
+    } finally {
+      isBusy = false;
+      btn.disabled = false;
+    }
+  }
+
+  // ==================== NAVIGATION & MODALS ====================
+  function switchTab(tabName, navEl) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("sec-" + tabName).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    navEl.classList.add("active");
+    document.getElementById("chatInputBar").classList.toggle("active", tabName === "chat");
+  }
+
+  function openApiModal() {
+    document.getElementById("apiKeyInput").value = safeStore.get("gemini_api_key", "");
+    document.getElementById("apiModal").classList.add("open");
+  }
+  function closeApiModal() {
+    document.getElementById("apiModal").classList.remove("open");
+  }
+  function saveApiKey() {
+    const k = document.getElementById("apiKeyInput").value.trim();
+    if (k && !k.startsWith("AIza")) {
+      if (!confirm("Kiritilgan kalit 'AIza' bilan boshlanmayapti. Baribir saqlaysizmi?")) return;
+    }
+    safeStore.set("gemini_api_key", k);
+    updateModeUI();
+    closeApiModal();
+    alert(k ? "API kalit saqlandi! To'liq Gemini AI rejimi yoqildi." : "API kalit o'chirildi (Offline rejim).");
+  }
+  function deleteApiKey() {
+    safeStore.remove("gemini_api_key");
+    document.getElementById("apiKeyInput").value = "";
+    updateModeUI();
+    closeApiModal();
+    alert("API kalit o'chirildi.");
+  }
+
+  function openReminderModal() {
+    document.getElementById("reminderTimeInput").value = safeStore.get("tutor_reminder_time", "20:00") || "20:00";
+    document.getElementById("reminderModal").classList.add("open");
+  }
+  function closeReminderModal() {
+    document.getElementById("reminderModal").classList.remove("open");
+  }
+  function saveReminderSetting() {
+    const t = document.getElementById("reminderTimeInput").value || "20:00";
+    safeStore.set("tutor_reminder_time", t);
+    updateDailyUI();
+    closeReminderModal();
+    alert(`Kundalik mashq vaqti soat ${t} ga belgilandi!`);
+  }
+  function downloadCalendarReminder() {
+    const t = document.getElementById("reminderTimeInput").value || "20:00";
+    const [hh, mm] = t.split(":");
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mo = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const dtStart = `${yyyy}${mo}${dd}T${hh}${mm}00`;
+    const dtEnd = `${yyyy}${mo}${dd}T${hh}${String(Math.min(59, parseInt(mm, 10) + 15)).padStart(2, "0")}00`;
+
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//English AI Tutor//UZ//EN",
+      "BEGIN:VEVENT",
+      `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
+      "RRULE:FREQ=DAILY",
+      "SUMMARY:English AI Tutor — Kundalik 15 daqiqalik mashq",
+      "DESCRIPTION:Bugungi test, lug'at (Anki), tinglash va AI suhbatni bajaring!",
+      "BEGIN:VALARM",
+      "TRIGGER:-PT0M",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Ingliz tili mashqi vaqti bo'ldi!",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    triggerFileDownload("English_Tutor_Daily_Reminder.ics", ics, "text/calendar;charset=utf-8");
+    closeReminderModal();
+  }
+
+  // Centralized Safe Delegated Click Handler (Prevents inline quote/XSS issues)
+  document.addEventListener("click", function(e) {
+    const target = e.target.closest("[data-action]");
+    if (!target) return;
+    if (target.dataset.stop === "1") e.stopPropagation();
+
+    const action = target.dataset.action;
+    if (action === "speak") {
+      const txt = target.dataset.text || "";
+      const rate = parseFloat(target.dataset.rate || "0.92");
+      speakText(txt, Number.isFinite(rate) ? rate : 0.92);
+    } else if (action === "save-anki") {
+      saveWordToAnki(
+        target.dataset.en || "",
+        target.dataset.ph || "",
+        target.dataset.uz || "",
+        target.dataset.ex || ""
+      );
+    } else if (action === "tap-word") {
+      handleTapWord(target.dataset.token || "", target);
+    } else if (action === "read-ans") {
+      checkReadingAnswer(
+        parseInt(target.dataset.qi || "0", 10),
+        parseInt(target.dataset.oi || "0", 10),
+        parseInt(target.dataset.ans || "0", 10),
+        target.dataset.exp || ""
+      );
+    } else if (action === "idiom-quiz") {
+      checkIdiomQuiz(
+        target,
+        target.dataset.correct === "1",
+        target.dataset.en || "",
+        target.dataset.uz || ""
+      );
+    }
+  });
+
+  // Backup & Restore JSON with Strict Schema Sanitization (v6.1)
+  function exportBackupJson() {
+    const backup = {
+      version: "6.1",
+      exportedAt: new Date().toISOString(),
+      tutor_level: currentLevel,
+      tutor_completed: completedLevels,
+      tutor_srs_data: srsData,
+      tutor_mistakes: mistakesList,
+      tutor_streak: streakData,
+      tutor_accent: ttsAccent,
+      tutor_custom_vocab: customSavedVocab,
+      tutor_reminder_time: safeStore.get("tutor_reminder_time", "")
+    };
+    triggerFileDownload("EnglishTutor_Backup_v6_1.json", JSON.stringify(backup, null, 2), "application/json");
+  }
+
+  function importBackupJson(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      alert("❌ Zaxira fayl hajmi juda katta (maksimal 2 MB).");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("Invalid root object");
+        }
+        if (typeof data.tutor_level === "number" && Number.isFinite(data.tutor_level)) {
+          currentLevel = Math.min(CURRICULUM.length - 1, Math.max(0, Math.floor(data.tutor_level)));
+          safeStore.set("tutor_level", String(currentLevel));
+        }
+        if (Array.isArray(data.tutor_completed)) {
+          const validLvls = data.tutor_completed
+            .filter(x => typeof x === "number" && Number.isInteger(x) && x >= 0 && x < CURRICULUM.length);
+          completedLevels = Array.from(new Set(validLvls));
+          safeStore.set("tutor_completed", JSON.stringify(completedLevels));
+        }
+        if (data.tutor_srs_data && typeof data.tutor_srs_data === "object" && !Array.isArray(data.tutor_srs_data)) {
+          const cleanSrs = {};
+          const keys = Object.keys(data.tutor_srs_data).slice(0, 500);
+          for (const k of keys) {
+            const v = data.tutor_srs_data[k];
+            if (typeof k === "string" && k.length > 0 && k.length <= 120 && v && typeof v === "object") {
+              cleanSrs[k] = {
+                reps: Math.max(0, Math.floor(Number(v.reps) || 0)),
+                intervalDays: Math.max(0, Math.floor(Number(v.intervalDays) || 0)),
+                nextReview: Math.max(0, Number(v.nextReview) || 0)
+              };
+            }
+          }
+          srsData = cleanSrs;
+          safeStore.set("tutor_srs_data", JSON.stringify(srsData));
+        }
+        if (Array.isArray(data.tutor_mistakes)) {
+          mistakesList = data.tutor_mistakes
+            .filter(m => m && typeof m === "object")
+            .slice(0, 50)
+            .map(m => ({
+              id: Number(m.id) || (Date.now() + Math.random()),
+              source: String(m.source || "Umumiy").slice(0, 80),
+              wrong: String(m.wrong || "").slice(0, 400),
+              correction: String(m.correction || "").slice(0, 400),
+              date: String(m.date || getTodayKey()).slice(0, 20)
+            }))
+            .filter(m => m.wrong && m.correction);
+          safeStore.set("tutor_mistakes", JSON.stringify(mistakesList));
+        }
+        if (data.tutor_streak && typeof data.tutor_streak === "object" && !Array.isArray(data.tutor_streak)) {
+          streakData = {
+            count: Math.max(0, Math.floor(Number(data.tutor_streak.count) || 0)),
+            lastActiveDate: String(data.tutor_streak.lastActiveDate || "").slice(0, 20)
+          };
+          safeStore.set("tutor_streak", JSON.stringify(streakData));
+        }
+        if (data.tutor_accent === "en-GB" || data.tutor_accent === "en-US") {
+          ttsAccent = data.tutor_accent;
+          safeStore.set("tutor_accent", ttsAccent);
+          applyAccentUI();
+        }
+        if (Array.isArray(data.tutor_custom_vocab)) {
+          customSavedVocab = data.tutor_custom_vocab
+            .filter(w => w && typeof w === "object" && typeof w.en === "string" && w.en.trim())
+            .slice(0, 200)
+            .map(w => ({
+              en: String(w.en).trim().slice(0, 120),
+              ph: String(w.ph || "").trim().slice(0, 120),
+              uz: String(w.uz || "").trim().slice(0, 250),
+              ex: String(w.ex || "").trim().slice(0, 300)
+            }));
+          safeStore.set("tutor_custom_vocab", JSON.stringify(customSavedVocab));
+        }
+        updateProgressUI();
+        updateDailyUI();
+        selectLevel(currentLevel);
+        closeReminderModal();
+        alert("✅ Zaxira nusxa muvaffaqiyatli tiklandi!");
+      } catch (e) {
+        alert("❌ Zaxira fayl formati noto'g'ri.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  init();
+</script>
+</body>
+</html>
